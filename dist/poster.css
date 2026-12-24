@@ -1,0 +1,58 @@
+@font-face{font-family:Body;src:url(2-4.woff2);font-weight:300 900;font-display:swap}
+@font-face{font-family:Display;src:url(4-0.woff2);font-weight:400;font-display:swap}
+body{background:#090909;font:16px Body,Arial,sans-serif}
+.opening{background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--v) 14%,transparent),transparent 65%),#090909}
+header{height:clamp(64px,8svh,90px)}
+nav,.pill{font-size:15px;font-weight:600}
+.brand img{filter:hue-rotate(calc((var(--h) - 267)*1deg)) saturate(var(--sat))}
+.pill,.project,.sandbox,#solution .illustration{border-radius:4px}
+.pill{background:none;backdrop-filter:none;padding-inline:18px}
+.bright,.bright:hover,.contact:hover,.project:hover svg,#hex{background:var(--v);color:var(--contrast);box-shadow:none;border:1px solid #ffffff36}
+.bright:hover{transform:translateY(-3px)}
+.intro{display:flex;flex-direction:row;justify-content:space-between;align-items:flex-end;min-height:clamp(430px,37vw,680px);padding:0 0 24px;isolation:isolate}
+.mast{width:100%;height:min(48%,19vw);position:absolute;top:6%;left:0;fill:var(--word,var(--v));stroke:none;overflow:hidden;z-index:-2}
+.art{inset:15% 24% 0;mix-blend-mode:normal;filter:none;pointer-events:none;mask-image:none}
+.hawk{mix-blend-mode:normal;filter:url(#cutout) hue-rotate(calc((var(--h) - 267)*1deg)) saturate(calc(var(--sat) * 1.38))}
+.shine{background:radial-gradient(ellipse closest-side,var(--v),transparent 67%);opacity:.18}
+.headline h1,.details h2,.commercial h2,.closing h2{font:400 clamp(48px,5.1vw,93px)/1 Display,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.023em;margin:0 0 .4em}
+.headline h1{font-size:clamp(42px,4.35vw,82px)}
+h2 em{font:inherit;letter-spacing:inherit;color:inherit}
+.details h2{font-size:clamp(38px,4vw,72px)}
+.picker{gap:14px;margin:0}
+.picker b{font-size:21px;letter-spacing:-.045em;font-weight:750}
+.picker span{font-size:14px;color:#ddd}
+.palette{gap:16px}
+#hex{width:104px;font:700 14px Body,sans-serif;letter-spacing:.03em;border-radius:3px;min-height:40px}
+.categories button{font-weight:600;font-size:16px}
+.categories button[aria-pressed=true]:after{background:var(--v);height:4px}
+.project strong{font-weight:700;letter-spacing:-.03em}
+.project svg{border-radius:2px}
+.project:hover svg{stroke:var(--contrast)}
+.switches button[aria-pressed=true],.service-menu button[aria-pressed=true]{color:var(--accent);border-color:var(--v)}
+.closing{border-block:5px solid var(--v)}
+footer{font-size:14px}
+@media(max-width:940px){
+.intro{min-height:390px}.art{inset:12% 23% 9%}.headline h1{font-size:38px}.picker b{font-size:18px}.picker span{font-size:13px}.palette{gap:12px}#hex{width:86px}
+}
+@media(max-width:760px){
+.intro{display:grid;grid-template-columns:1fr auto;padding:clamp(248px,71vw,420px) 0 6px;min-height:0;gap:18px 0;align-items:center}
+.mast{top:6vw;height:20vw}.art{inset:11vw 0 auto;height:min(63vw,370px)}
+.headline{display:contents}.headline h1{font-size:clamp(33px,8.6vw,54px);margin:0}
+.heroActions .bright{font-size:14px;padding:0 13px;min-height:44px;gap:8px}
+.picker{grid-column:1/-1;border-top:1px solid var(--line);padding-top:16px;gap:11px}
+.palette{gap:21px}.palette button,.palette label{width:27px;height:27px}#hex{margin-left:auto;width:96px}
+.categories button{font-size:13px}.contact{font-size:12px;padding:0 11px}
+.commercial h2,.closing h2,.details h2{font-size:clamp(35px,9vw,54px);margin:0 0 16px}
+footer{font-size:11px}
+}
+@media(max-width:365px){.palette{gap:14px}.heroActions .bright{padding:0 9px;font-size:13px}.brand{font-size:17px}.contact{font-size:11px}.categories button{font-size:12px}}
+@keyframes lift{from{transform:translateY(103%)}}
+@keyframes uncover{from{clip-path:inset(0 100% 0 0);translate:0 20px}to{clip-path:inset(0);translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+.mast path{animation:lift .78s cubic-bezier(.16,1,.3,1) backwards}
+.mast path:nth-child(2),.project:nth-child(2){animation-delay:.065s}
+.mast path:nth-child(3),.project:nth-child(3){animation-delay:.13s}
+.mast path:nth-child(4),.project:nth-child(4){animation-delay:.195s}
+.arrive .project,.arrive h2,.arrive .illustration{animation-name:uncover;animation-duration:.66s;animation-fill-mode:backwards;animation-timing-function:cubic-bezier(.23,.68,.28,1)}
+}
+@media(min-width:761px){.picker{min-width:241px}}@media(max-width:760px){.intro{padding-top:clamp(248px,74vw,442px)}}

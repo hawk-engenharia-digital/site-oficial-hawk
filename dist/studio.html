@@ -1,0 +1,1561 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="HAWK — Tecnologia com propósito. Sites e experiências digitais, software e sistemas, inteligência e automação, marca e comunicação e IA para negócios locais. Fazemos acontecer." />
+    <link rel="icon" href="data:," />
+    <title>HAWK — Tecnologia com propósito | Fazemos acontecer</title>
+    <style>
+      @font-face{font-family:"Sora";font-style:normal;font-weight:100 800;font-display:swap;src:url(1-0.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+      @font-face{font-family:"Sora";font-style:normal;font-weight:100 800;font-display:swap;src:url(1-1.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+      @font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(1-2.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+      @font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url(1-3.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+      /* Escala tipográfica 1,333 · espaçamentos em múltiplos de 8px · preto sólido + roxo chapado */
+      :root{
+        --bg:#08060d;
+        --panel:#0f0b18;
+        --panel2:#150e24;
+        --line:#2a2140;
+        --line2:#453363;
+        --text:#f4f1fa;
+        --muted:#c2b8dc;
+        --muted2:#a294c4;
+        --purple:#7c1fe0;
+        --purple-hi:#8b2be2;
+        --lav:#c9a6ff;
+        --wa:#25d366;
+        --wa-ink:#06280f;
+        --disp:"Space Grotesk","Sora",system-ui,sans-serif;
+        --font:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+        --ease:cubic-bezier(.22,.61,.21,1);
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth;overflow-x:clip}
+      body{
+        margin:0;background:var(--bg);color:var(--text);
+        font-family:var(--font);font-weight:400;line-height:1.55;font-size:1rem;
+        -webkit-font-smoothing:antialiased;overflow-x:clip;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      img{max-width:100%;display:block}
+      a{color:inherit}
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      ::selection{background:var(--purple);color:#fff}
+      .wrap{max-width:1184px;margin:0 auto;padding:0 24px}
+      h1,h2,h3{font-family:var(--disp);font-weight:640;line-height:1.08;margin:0}
+      h2{font-size:clamp(2.5rem,6.2vw,4.209rem);letter-spacing:-.015em;line-height:1.04;text-wrap:balance}
+      .lead{color:var(--muted);font-size:1.125rem;max-width:38rem;margin:16px 0 0}
+      .lead strong{color:var(--text);font-weight:600}
+      section{padding:96px 0}
+      @media (max-width:640px){section{padding:64px 0}}
+
+      /* ---------- Transições de cena: cada seção com o seu reveal, nada de fade-up genérico ---------- */
+      .rv-mask{clip-path:inset(0 0 100% 0);transform:translateY(26px);transition:clip-path .92s var(--ease),transform .92s var(--ease)}
+      .rv-mask.in{clip-path:inset(0 0 0% 0);transform:none}
+      .lead.rv-mask{transition-delay:.14s}
+      .rv-circle{clip-path:circle(0% at 50% 38%);transition:clip-path 1.05s var(--ease)}
+      .rv-circle.in{clip-path:circle(142% at 50% 38%)}
+      .rv-wipe-l{clip-path:inset(0 100% 0 0);transition:clip-path .88s var(--ease)}
+      .rv-wipe-r{clip-path:inset(0 0 0 100%);transition:clip-path .88s var(--ease)}
+      .rv-wipe-l.in,.rv-wipe-r.in{clip-path:inset(0 0 0 0)}
+      .place-card.rv-card{clip-path:inset(0 0 100% 0)}
+      .place-card.rv-card.in{clip-path:inset(0 0 0% 0)}
+      .stag>*{clip-path:inset(0 100% 0 0);transition:clip-path .76s var(--ease)}
+      .stag.in>*{clip-path:inset(0 0 0 0)}
+      .stag.in>*:nth-child(2){transition-delay:.09s}.stag.in>*:nth-child(3){transition-delay:.18s}
+      .stag.in>*:nth-child(4){transition-delay:.27s}.stag.in>*:nth-child(5){transition-delay:.36s}
+
+      /* ---------- Tipografia gigante de fundo por seção (SVG decorativo, desliza com a rolagem) ---------- */
+      section.has-ghost{position:relative;overflow:clip}
+      section.has-ghost .wrap{position:relative;z-index:1}
+      .ghost{position:absolute;top:10px;left:50%;width:min(1240px,170%);height:auto;transform:translateX(calc(-50% + var(--gx,0px)));pointer-events:none;z-index:0}
+      .ghost text{font-family:var(--disp);font-weight:700;font-size:160px;letter-spacing:.01em;fill:var(--panel2)}
+      .ghost.deep text{fill:var(--bg)}
+
+      /* ---------- Abertura cinematográfica: o falcão se forma, HAWK letra por letra, saída em círculo ---------- */
+      #loader{
+        position:fixed;inset:0;z-index:200;background:var(--bg);overflow:hidden;width:100%;max-width:100vw;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+        clip-path:circle(150% at 50% 42%);
+        transition:clip-path .95s var(--ease),opacity .95s var(--ease);
+      }
+      #loader::before{
+        content:"";position:absolute;left:50%;top:42%;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;
+        border:2px solid var(--purple);opacity:0;animation:ringOut 1.3s var(--ease) .15s forwards;pointer-events:none;
+      }
+      @keyframes ringOut{0%{opacity:.85;transform:scale(.45)}100%{opacity:0;transform:scale(1.25)}}
+      #loader .l-word,#loader .l-sub{max-width:100%;white-space:nowrap}
+      #loader .l-falcon{width:112px;height:auto;clip-path:circle(0% at 50% 50%);transform:scale(.82) rotate(-5deg);animation:falconForm 1s var(--ease) .1s forwards}
+      @keyframes falconForm{to{clip-path:circle(74% at 50% 50%);transform:none}}
+      #loader .l-word{font-family:var(--disp);font-size:1.777rem;font-weight:700;letter-spacing:.42em;text-indent:.42em}
+      #loader .l-word span{display:inline-block;opacity:0;transform:translateY(20px) rotate(5deg);animation:letterIn .55s var(--ease) forwards}
+      #loader .l-word span:nth-child(1){animation-delay:.6s}
+      #loader .l-word span:nth-child(2){animation-delay:.74s;color:var(--lav)}
+      #loader .l-word span:nth-child(3){animation-delay:.88s}
+      #loader .l-word span:nth-child(4){animation-delay:1.02s}
+      @keyframes letterIn{to{opacity:1;transform:none}}
+      #loader .l-sub{font-size:.78rem;letter-spacing:.34em;text-indent:.34em;color:var(--muted2);opacity:0;animation:wordIn .7s var(--ease) 1.3s forwards}
+      @keyframes wordIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+      #loader.done{clip-path:circle(0% at 50% 42%);opacity:.98;pointer-events:none}
+
+      /* ---------- Header ---------- */
+      header{position:fixed;inset:0 0 auto 0;z-index:60;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-101%);transition:transform .85s var(--ease) .95s}
+      body.entered header{transform:none}
+      .header-in{display:flex;align-items:center;gap:16px;height:72px;max-width:1184px;margin:0 auto;padding:0 24px}
+      .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+      .brand img{width:40px;height:40px;object-fit:contain}
+      .brand .word{font-family:var(--disp);font-weight:700;font-size:1.333rem;letter-spacing:.22em;line-height:1}
+      .brand .word b{color:var(--lav);font-weight:700}
+      .brand small{display:block;font-family:var(--font);font-size:.58rem;letter-spacing:.32em;color:var(--muted2);font-weight:500;margin-top:4px}
+      nav.main{margin-left:auto;display:flex;gap:0}
+      nav.main a{
+        text-decoration:none;font-size:.92rem;font-weight:500;color:var(--muted);
+        padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;
+        transition:color .25s ease,transform .25s ease;
+      }
+      nav.main a:hover{color:#fff;transform:translateY(-1px)}
+      .header-cta{
+        margin-left:16px;flex:none;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+        background:var(--wa);color:var(--wa-ink);font-weight:700;font-size:.92rem;
+        padding:0 16px;min-height:44px;border-radius:8px;transition:transform .25s ease;
+      }
+      .header-cta:hover{transform:translateY(-2px)}
+      .header-cta:active{transform:scale(.97)}
+      .header-cta svg{width:19px;height:19px;flex:none}
+      @media (max-width:920px){nav.main{display:none}.header-cta{margin-left:auto}}
+      @media (max-width:560px){
+        .brand .word{font-size:1.15rem}.brand small{display:none}.brand img{width:34px;height:34px}
+        .header-cta{padding:0 12px}.header-cta .cta-label{display:none}
+      }
+
+      /* ---------- Botões ---------- */
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:8px;
+        padding:0 24px;min-height:56px;font-weight:700;font-size:1rem;border:2px solid transparent;cursor:pointer;
+        font-family:var(--font);transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;
+      }
+      .btn svg{width:21px;height:21px;flex:none}
+      .btn:hover{transform:translateY(-2px)}
+      .btn:active{transform:scale(.97)}
+      .btn-wa{background:var(--wa);color:var(--wa-ink)}
+      .btn-solid{background:var(--purple);color:#fff}
+      .btn-solid:hover{background:var(--purple-hi)}
+      .btn-ghost{background:transparent;color:var(--text);border-color:var(--line2)}
+      .btn-ghost:hover{border-color:var(--lav);color:#fff}
+
+      /* ---------- Feedback ao abrir o WhatsApp ---------- */
+      .wa-note{display:none;margin:16px 0 0;font-size:.95rem;color:var(--muted);max-width:34rem}
+      .wa-note.show{display:block}
+      .wa-note .wa-state{color:#fff;font-weight:600}
+      .wa-note a{color:var(--wa);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+      .wa-note-center{margin-left:auto;margin-right:auto;text-align:center}
+      .final .wa-note{margin-top:20px}
+
+      /* ---------- Hero: espetáculo contido em painel ---------- */
+      .hero{padding:152px 0 80px;border-bottom:1px solid var(--line)}
+      .hero-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px;align-items:center}
+      .hero h1{font-size:clamp(3.157rem,9vw,5.6rem);font-weight:700;line-height:1;letter-spacing:-.01em}
+      .hline{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+      .hline-in{display:block;transform:translateY(112%);transition:transform 1.05s var(--ease)}
+      .hline:nth-child(2) .hline-in{transition-delay:.14s}
+      body.entered .hline-in{transform:none}
+      .hero-kicker{font-family:var(--disp);font-size:.85rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--lav);margin:0 0 20px}
+      .hero-kicker,.hero-pos,.hero-txt,.hero-ctas,.hero-nums{clip-path:inset(0 0 100% 0);transform:translateY(14px);transition:clip-path .85s var(--ease),transform .85s var(--ease)}
+      body.entered .hero-kicker{clip-path:inset(0 0 -14% 0);transform:none;transition-delay:.34s}
+      body.entered .hero-pos{clip-path:inset(0 0 -14% 0);transform:none;transition-delay:.5s}
+      body.entered .hero-txt{clip-path:inset(0 0 -14% 0);transform:none;transition-delay:.64s}
+      body.entered .hero-ctas{clip-path:inset(0 0 -14% 0);transform:none;transition-delay:.78s}
+      body.entered .hero-nums{clip-path:inset(0 0 -14% 0);transform:none;transition-delay:.92s}
+      .hero h1 .row2{color:var(--lav)}
+      .hero-pos{margin:24px 0 0;font-size:1.333rem;line-height:1.35;color:var(--text);font-weight:500;max-width:30rem}
+      .hero-pos em{font-family:var(--disp);font-style:normal;font-weight:600;color:var(--lav)}
+      .hero-txt{margin:16px 0 0;color:var(--muted);font-size:1.05rem;max-width:32rem}
+      .hero-txt strong{color:var(--text);font-weight:600}
+      .hero-ctas{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+      .hero-nums{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:48px;border-top:1px solid var(--line);padding-top:24px}
+      .hero-nums .num-item{min-width:104px}
+      .hero-nums .n{font-family:var(--disp);font-size:2.369rem;font-weight:700;line-height:1;color:#fff}
+      .hero-nums .n i{font-style:normal;color:var(--lav)}
+      .hero-nums .lbl{display:block;margin-top:8px;font-size:.88rem;color:var(--muted);line-height:1.35;max-width:9.5rem}
+      .hero-panel{position:relative;clip-path:circle(0% at 50% 42%);transition:clip-path 1.15s var(--ease) .4s}
+      body.entered .hero-panel{clip-path:circle(142% at 50% 42%)}
+      .hero-panel::before{
+        content:"";position:absolute;top:-16px;right:-16px;width:96px;height:96px;background:var(--purple);z-index:0;
+      }
+      .hero-panel-in{
+        position:relative;z-index:1;background:var(--panel);border:1px solid var(--line2);
+        padding:40px 32px 0;display:flex;flex-direction:column;align-items:center;overflow:hidden;
+      }
+      .hero-panel-in img{width:min(264px,72%);height:auto;animation:falconFloat 7s ease-in-out infinite}
+      @keyframes falconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+      .hero-panel-cap{
+        margin-top:32px;width:calc(100% + 64px);background:var(--purple);color:#fff;text-align:center;
+        padding:12px 16px;font-size:.74rem;font-weight:700;letter-spacing:.3em;
+      }
+      @media (max-width:900px){
+        .hero{padding-top:120px}
+        .hero-grid{grid-template-columns:1fr;gap:40px}
+        .hero-panel{max-width:400px}
+        .hero-panel::before{right:-8px}
+      }
+
+      /* ---------- Marquee ---------- */
+      .marquee{background:var(--purple);color:#fff;overflow:hidden;padding:14px 0}
+      .marquee-track{display:flex;width:max-content;animation:mscroll 28s linear infinite}
+      .marquee-track span{font-family:var(--disp);font-size:1.05rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;white-space:nowrap;padding-right:.5em}
+      .marquee-track .sep{font-family:var(--font);color:#e9dcff}
+      @keyframes mscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+      /* ---------- Posicionamento: editorial assimétrico, sem cards idênticos ---------- */
+      .pos-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:48px;margin-top:8px}
+      .pos-big{font-family:var(--disp);font-size:1.777rem;line-height:1.3;font-weight:560;margin:24px 0 0;max-width:34rem}
+      .pos-big em{font-style:normal;color:var(--lav)}
+      .pos-side{display:flex;flex-direction:column}
+      .pos-item{border-top:2px solid var(--line2);padding:24px 0}
+      .pos-item:first-child{border-top-color:var(--purple)}
+      .pos-item h3{font-size:1.333rem;margin-bottom:8px}
+      .pos-item p{margin:0;color:var(--muted);font-size:.98rem}
+      .pillars{margin-top:56px;border-block:1px solid var(--line);display:grid;grid-template-columns:1.2fr 1fr 1fr .8fr}
+      .pillar{padding:24px 24px 24px 0}
+      .pillar + .pillar{border-left:1px solid var(--line);padding-left:24px}
+      .pillar .pn{font-family:var(--disp);font-style:normal;color:var(--lav);font-size:.95rem}
+      .pillar h3{font-size:1.15rem;margin:8px 0 4px;font-family:var(--font);font-weight:700;letter-spacing:.06em}
+      .pillar p{margin:0;color:var(--muted2);font-size:.9rem}
+      @media (max-width:900px){
+        .pos-grid{grid-template-columns:1fr;gap:32px}
+        .pillars{grid-template-columns:1fr 1fr}
+        .pillar + .pillar{border-left:0;padding-left:0}
+        .pillar{border-top:1px solid var(--line);padding:20px 0}
+      }
+
+      /* ---------- Serviços: acordeão com stagger lateral ---------- */
+      .svc-list{margin-top:48px;border-top:1px solid var(--line)}
+      .svc{border-bottom:1px solid var(--line)}
+      .svc-head{
+        width:100%;background:none;border:0;color:var(--text);cursor:pointer;text-align:left;
+        display:flex;align-items:center;gap:24px;padding:28px 8px;min-height:56px;font-family:var(--font);
+      }
+      .svc-head .n{
+        font-family:var(--disp);font-style:normal;font-size:1.05rem;color:var(--muted2);flex:none;width:40px;
+        transition:color .3s ease,transform .3s ease;
+      }
+      .svc.open .svc-head .n{color:var(--lav);transform:translateX(4px)}
+      .svc-head .t{font-family:var(--disp);font-size:1.55rem;font-weight:620;line-height:1.15;flex:1}
+      @media (min-width:760px){.svc-head .t{font-size:1.777rem}}
+      .svc-head .plus{
+        flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;
+        font-size:1.35rem;color:var(--lav);transition:transform .4s var(--ease),background .3s ease,color .3s ease;
+      }
+      .svc.open .svc-head .plus{transform:rotate(45deg);background:var(--purple);color:#fff;border-color:var(--purple)}
+      .svc-body{max-height:0;overflow:hidden;transition:max-height .56s var(--ease)}
+      .svc-body-in{padding:0 8px 32px 64px;max-width:50rem}
+      .svc-body p{margin:0;color:var(--muted);font-size:1.04rem}
+      .svc-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+      .svc-tags span{border:1px solid var(--line2);border-radius:999px;padding:6px 14px;font-size:.84rem;color:var(--lav)}
+      @media (max-width:640px){.svc-body-in{padding-left:8px}.svc-head{gap:16px}.svc-head .n{width:30px}}
+
+      /* ---------- Diagnóstico: o centro ---------- */
+      .diag{background:var(--panel);border-block:1px solid var(--line)}
+      .diag-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:48px;align-items:start}
+      .diag-side p{color:var(--muted);margin:16px 0 0;max-width:24rem}
+      .diag-side ol{list-style:none;margin:32px 0 0;padding:0;counter-reset:ds}
+      .diag-side li{counter-increment:ds;display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.98rem}
+      .diag-side li::before{content:counter(ds,decimal-leading-zero);font-family:var(--disp);font-style:normal;color:var(--lav);flex:none}
+      .diag-side li strong{color:var(--text);font-weight:600}
+      .diag-box{background:var(--bg);border:1px solid var(--line2);border-top:4px solid var(--purple);padding:32px;position:relative}
+      .diag-progress{display:flex;gap:8px;margin-bottom:24px}
+      .diag-progress i{flex:1;height:6px;background:var(--line);transition:background .4s ease,transform .4s ease}
+      .diag-progress i.done{background:var(--purple)}
+      .diag-step{font-size:.8rem;letter-spacing:.14em;color:var(--lav);font-weight:700;text-transform:uppercase;margin:0}
+      .diag-q{font-family:var(--disp);font-size:1.777rem;font-weight:620;line-height:1.2;margin:8px 0 0}
+      .diag-anim{animation:qIn .56s var(--ease)}
+      @keyframes qIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+      .diag-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+      .diag-opt{
+        text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;
+        padding:16px;min-height:56px;font-family:var(--font);font-size:1rem;font-weight:500;cursor:pointer;line-height:1.35;
+        transition:border-color .25s ease,background .25s ease,transform .25s ease;
+      }
+      .diag-opt:hover{border-color:var(--lav);transform:translateY(-2px)}
+      .diag-opt:active{transform:scale(.98)}
+      .diag-opt small{display:block;color:var(--muted2);font-size:.86rem;font-weight:400;margin-top:4px}
+      .diag-nav{display:flex;gap:12px;margin-top:24px}
+      .diag-back{
+        background:none;border:1px solid var(--line2);color:var(--muted);border-radius:8px;padding:0 20px;min-height:48px;
+        font-family:var(--font);font-weight:600;font-size:.92rem;cursor:pointer;transition:color .25s ease,border-color .25s ease,transform .25s ease;
+      }
+      .diag-back:hover{color:#fff;border-color:var(--lav)}
+      .diag-back:active{transform:scale(.97)}
+      .diag-result .rec-label{font-size:.8rem;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--lav);margin:0}
+      .diag-result h3{font-size:2.369rem;margin:8px 0 0;line-height:1.1}
+      .diag-result .why{margin:24px 0 0;padding:0;list-style:none}
+      .diag-result .why li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.98rem}
+      .diag-result .why li b{color:var(--text);font-weight:600;flex:none}
+      .diag-result .why li span em{font-style:normal;color:var(--lav)}
+      .diag-scores{margin-top:24px;display:flex;flex-direction:column;gap:12px}
+      .score-row{display:grid;grid-template-columns:11rem 1fr 2rem;gap:12px;align-items:center;font-size:.88rem;color:var(--muted)}
+      .score-row.win{color:#fff;font-weight:600}
+      .score-track{height:8px;background:var(--line);overflow:hidden}
+      .score-fill{height:100%;background:var(--purple);width:0;transition:width .88s var(--ease)}
+      .score-row.win .score-fill{background:var(--lav)}
+      .score-pts{white-space:nowrap}
+      .diag-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+      @media (max-width:900px){.diag-grid{grid-template-columns:1fr;gap:32px}}
+      @media (max-width:640px){
+        .diag-opts{grid-template-columns:1fr}.diag-box{padding:24px 16px}
+        .score-row{grid-template-columns:8.5rem 1fr 1.6rem}
+      }
+
+      /* ---------- Portfólio: o mundo ---------- */
+      .world-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+      .place-tab{
+        display:inline-flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line2);color:var(--muted);
+        border-radius:8px;padding:0 18px;min-height:48px;font-family:var(--font);font-weight:600;font-size:.98rem;cursor:pointer;
+        transition:transform .25s ease,color .25s ease,border-color .25s ease,background .25s ease;
+      }
+      .place-tab i{width:12px;height:12px;border-radius:50%;background:var(--pc,#888);flex:none}
+      .place-tab:hover{transform:translateY(-2px);color:#fff}
+      .place-tab:active{transform:scale(.97)}
+      .place-tab[aria-selected="true"]{background:var(--panel2);color:#fff;border-color:var(--pc,#888)}
+      .stage{
+        margin-top:16px;border:1px solid var(--line2);background:var(--panel);
+        display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden;
+      }
+      .stage-media{position:relative;min-height:320px}
+      .stage-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+      .stage-media .shade{position:absolute;inset:0;background:rgba(5,3,10,.28)}
+      .stage-wipe{position:absolute;inset:0;z-index:1;background:var(--pc);clip-path:circle(0% at 50% 50%);opacity:0;pointer-events:none}
+      .stage-wipe.go{animation:stageWipe .82s var(--ease) forwards}
+      @keyframes stageWipe{0%{clip-path:circle(0% at 50% 50%);opacity:1}72%{clip-path:circle(125% at 50% 50%);opacity:1}100%{clip-path:circle(125% at 50% 50%);opacity:0}}
+      .stage-tag{
+        position:absolute;left:16px;bottom:16px;z-index:2;background:var(--bg);color:#fff;border-left:4px solid var(--pc);
+        padding:8px 14px;font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+      }
+      .stage-body{padding:32px;display:flex;flex-direction:column;align-items:flex-start}
+      .stage-body .place-color{width:48px;height:6px;background:var(--pc);margin-bottom:24px}
+      .stage-body h3{font-size:2.369rem;line-height:1.05}
+      .stage-phrase{font-family:var(--disp);font-style:normal;font-size:1.25rem;color:var(--lav);margin:12px 0 0;line-height:1.35}
+      .stage-body .desc{color:var(--muted);margin:16px 0 0;font-size:1rem}
+      .stage-swap{animation:qIn .56s var(--ease)}
+      .mini{margin-top:24px;width:100%;border-top:1px solid var(--line);padding-top:24px}
+      .mini h4{margin:0 0 4px;font-family:var(--font);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text)}
+      .mini .mini-sub{margin:0 0 16px;color:var(--muted2);font-size:.9rem}
+      .chips{display:flex;flex-wrap:wrap;gap:8px}
+      .chip{
+        background:var(--panel2);border:1px solid var(--line2);color:var(--muted);border-radius:999px;padding:8px 16px;
+        font-family:var(--font);font-size:.92rem;font-weight:600;cursor:pointer;min-height:44px;
+        transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease;
+      }
+      .chip:hover{transform:translateY(-1px);color:#fff}
+      .chip:active{transform:scale(.96)}
+      .chip[aria-pressed="true"]{background:var(--pc);border-color:var(--pc);color:#fff}
+      .mini-out{margin:16px 0 0;font-size:.98rem;color:var(--muted);min-height:1.55em}
+      .mini-out strong{color:#fff;font-weight:600}
+      .mini input[type="range"]{width:100%;accent-color:var(--pc);min-height:44px;cursor:pointer}
+      .mini .range-lbl{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted2)}
+      .mini .range-lbl b{color:#fff;font-family:var(--disp);font-size:1.1rem}
+      .stage-cta{margin-top:auto;padding-top:32px}
+      @media (max-width:860px){
+        .stage{grid-template-columns:1fr}
+        .stage-media{min-height:220px;aspect-ratio:16/10}
+        .stage-body{padding:24px}
+      }
+      .places{margin-top:24px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+      .place-card{
+        position:relative;display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);
+        overflow:hidden;transition:transform .35s var(--ease),border-color .35s ease,clip-path .95s var(--ease);
+      }
+      .place-card:hover{transform:translateY(-4px);border-color:var(--pc)}
+      .place-card:active{transform:scale(.99)}
+      .place-card .pc-media{height:176px;overflow:hidden}
+      .place-card .pc-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+      .place-card:hover .pc-media img{transform:scale(1.05)}
+      .place-card .pc-body{padding:24px}
+      .place-card .pc-bar{width:40px;height:5px;background:var(--pc);margin-bottom:16px}
+      .place-card h3{font-size:1.55rem}
+      .place-card .pc-niche{font-size:.82rem;color:var(--muted2);margin-top:4px}
+      .place-card .pc-phrase{font-family:var(--disp);font-style:normal;color:var(--lav);margin:12px 0 0;font-size:1.02rem;line-height:1.4}
+      .place-card .pc-link{margin-top:16px;display:inline-flex;gap:8px;font-weight:700;font-size:.95rem;color:#fff}
+      .place-card .pc-link .arr{color:var(--pc);transition:transform .25s ease}
+      .place-card:hover .pc-link .arr{transform:translateX(5px)}
+      .pc-wok{grid-column:1/8}.pc-odonto{grid-column:8/13;margin-top:48px}
+      .pc-adv{grid-column:1/6}.pc-forja{grid-column:6/13;margin-top:48px}
+      @media (max-width:860px){
+        .places{grid-template-columns:1fr}
+        .pc-wok,.pc-odonto,.pc-adv,.pc-forja{grid-column:1/-1;margin-top:0}
+      }
+
+      /* ---------- Processo: linha do tempo guiada pela rolagem ---------- */
+      .proc{background:var(--panel);border-block:1px solid var(--line)}
+      .tl{margin-top:64px;position:relative}
+      .tl-line{position:absolute;top:11px;left:0;right:0;height:3px;background:var(--line)}
+      .tl-fill{height:100%;background:var(--purple);transform:scaleX(0);transform-origin:left center}
+      .tl-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+      .tl-step{position:relative;padding-top:48px}
+      .tl-step .dot{
+        position:absolute;top:0;left:0;width:23px;height:23px;border-radius:50%;
+        background:var(--bg);border:3px solid var(--line2);transition:background .4s ease,border-color .4s ease,transform .4s var(--ease);
+      }
+      .tl-step.on .dot{background:var(--purple);border-color:var(--lav);transform:scale(1.15)}
+      .tl-step .tn{font-family:var(--disp);font-style:normal;color:var(--lav);font-size:1rem}
+      .tl-step h3{font-size:1.333rem;margin:8px 0 8px}
+      .tl-step p{margin:0;color:var(--muted);font-size:.96rem}
+      @media (max-width:760px){
+        .tl-line{top:0;bottom:0;left:11px;right:auto;width:3px;height:auto}
+        .tl-fill{transform:scaleY(0);transform-origin:center top;width:100%}
+        .tl-steps{grid-template-columns:1fr;gap:40px}
+        .tl-step{padding-top:0;padding-left:48px}
+        .tl-step .dot{top:2px}
+      }
+
+      /* ---------- Exemplos: lista editorial com quebra de simetria ---------- */
+      .ex-list{margin-top:48px;border-top:1px solid var(--line)}
+      .ex-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px 48px;padding:32px 0;border-bottom:1px solid var(--line);align-items:baseline}
+      .ex-row.offset{margin-left:12%}
+      .ex-row .tag{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
+      .ex-row h3{font-size:1.777rem;margin-top:8px}
+      .ex-row p{margin:0;color:var(--muted);font-size:1rem;max-width:30rem}
+      @media (max-width:760px){.ex-row{grid-template-columns:1fr}.ex-row.offset{margin-left:0}}
+
+      /* ---------- FAQ ---------- */
+      .faq-list{margin-top:40px;border-top:1px solid var(--line);max-width:832px}
+      .faq{border-bottom:1px solid var(--line)}
+      .faq summary{
+        cursor:pointer;list-style:none;display:flex;align-items:center;gap:16px;padding:24px 4px;min-height:52px;
+        font-family:var(--disp);font-size:1.25rem;font-weight:600;line-height:1.3;
+      }
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary .plus{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);
+        display:grid;place-items:center;color:var(--lav);font-size:1.2rem;font-family:var(--font);font-weight:400;transition:transform .35s var(--ease),background .3s ease}
+      .faq[open ] summary .plus{transform:rotate(45deg);background:var(--purple);color:#fff}
+      .faq .faq-a{padding:0 4px 24px;color:var(--muted);max-width:42rem}
+      .faq .faq-a p{margin:0}
+
+      /* ---------- CTA final: centro só aqui, linha curta ---------- */
+      .final{text-align:center;border-top:1px solid var(--line);background:var(--panel)}
+      .final img.mark{width:112px;height:auto;margin:0 auto}
+      .final h2{font-size:clamp(2.6rem,7vw,4.6rem);letter-spacing:.03em;line-height:1.02;margin-top:24px}
+      .final h2 .a{color:var(--lav)}
+      .final p{color:var(--muted);font-size:1.1rem;max-width:34rem;margin:16px auto 0}
+      .final .btn{margin-top:32px}
+      .final .slogan{margin-top:24px;font-size:.76rem;letter-spacing:.38em;color:var(--muted2);font-weight:600}
+
+      footer{border-top:1px solid var(--line);padding:48px 0 56px;background:#050309}
+      .foot{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;justify-content:space-between}
+      .foot nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+      .foot nav a{text-decoration:none;color:var(--muted);font-size:.92rem;padding:8px 2px;min-height:40px;display:inline-flex;align-items:center}
+      .foot nav a:hover{color:#fff}
+      .foot small{color:var(--muted2);display:block;width:100%;font-size:.84rem}
+
+      /* ---------- WhatsApp flutuante ---------- */
+      .wa-float{
+        position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;
+        width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;text-decoration:none;
+        transition:transform .3s var(--ease),opacity .3s ease,visibility .3s ease;
+      }
+      .wa-float:hover{transform:scale(1.07)}
+      .wa-float:active{transform:scale(.95)}
+      .wa-float.wa-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:scale(.8)}
+      .wa-float svg{width:30px;height:30px}
+      @media (max-width:560px){.wa-float{width:52px;height:52px;right:14px}.wa-float svg{width:26px;height:26px}}
+
+      /* ---------- Cookies (ANPD/LGPD) ---------- */
+      .cookies{
+        position:fixed;left:16px;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:90;
+        background:var(--panel2);border:1px solid var(--line2);border-top:4px solid var(--purple);
+        padding:24px;max-width:1184px;margin:0 auto;
+        display:flex;gap:24px;align-items:center;flex-wrap:wrap;
+        transform:translateY(24px);opacity:0;visibility:hidden;pointer-events:none;
+        transition:transform .64s var(--ease),opacity .64s var(--ease),visibility 0s .64s;
+      }
+      .cookies.show{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .64s var(--ease),opacity .64s var(--ease),visibility 0s 0s}
+      .cookies.gone{display:none}
+      .cookies p{margin:0;color:var(--muted);font-size:.94rem;flex:1 1 320px;max-width:44rem}
+      .cookies p strong{color:#fff}
+      .cookies .ck-btns{display:flex;gap:12px;flex-wrap:wrap}
+      .cookies .ck-btns .btn{min-height:52px;flex:1 1 160px;white-space:nowrap;padding:0 16px;font-size:.95rem}
+      .ck-reject{background:#fff;color:#0a0614}
+      /* Mobile: banner compacto — texto menor e os dois botões lado a lado, sem cobrir os CTAs do hero */
+      @media (max-width:640px){
+        .cookies{left:12px;right:12px;padding:16px;gap:12px}
+        .cookies p{font-size:.86rem;line-height:1.45;flex:1 1 100%;max-width:none}
+        .cookies .ck-btns{flex-wrap:nowrap;width:100%}
+        .cookies .ck-btns .btn{flex:1 1 0;min-height:48px;padding:0 10px;font-size:.9rem}
+      }
+
+      @media (prefers-reduced-motion:reduce){
+        *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+        html{scroll-behavior:auto}
+        .rv-mask,.rv-circle,.rv-wipe-l,.rv-wipe-r,.place-card.rv-card,.stag>*{opacity:1;transform:none;clip-path:none}
+        .hline-in,.hero-kicker,.hero-pos,.hero-txt,.hero-ctas,.hero-nums,.hero-panel,header{transform:none;clip-path:none}
+        #loader{display:none}
+        .tl-fill{transform:scaleX(1) scaleY(1)!important}
+        .score-fill{transition:none}
+      }
+    </style>
+    <noscript><style>#loader{display:none}header{transform:none}.hline-in{transform:none}.hero-kicker,.hero-pos,.hero-txt,.hero-ctas,.hero-nums{transform:none}.hero-panel,.rv-mask,.rv-circle,.rv-wipe-l,.rv-wipe-r,.place-card.rv-card,.stag>*{clip-path:none}</style></noscript>
+  <style>#cookies,#cookieBar,#cookieBanner,#loader{display:none!important}html.alt{--purple:#00d492;--purple2:#6deccb;--bg:#111111} section[id]{scroll-margin-top:86px} @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){section:not(.hero) .rv-img img{animation:perspectiveIn linear both;animation-timeline:view();animation-range:entry 0% entry 90%}@keyframes perspectiveIn{from{transform:perspective(950px) rotateX(12deg) scale(.92)}to{transform:none}}}}</style></head>
+  <body id="top" class="entered">
+    <div id="loader" aria-hidden="true">
+      <img class="l-falcon" src="1-4.webp" alt="" width="445" height="430" />
+      <span class="l-word"><span>H</span><span>A</span><span>W</span><span>K</span></span>
+      <span class="l-sub">FAZEMOS ACONTECER</span>
+    </div>
+
+    <header>
+      <div class="header-in">
+        <a class="brand" href="#top" aria-label="HAWK, início">
+          <img src="1-4.webp" alt="" width="445" height="430" />
+          <span><span class="word">H<b>A</b>WK</span><small>FAZEMOS ACONTECER</small></span>
+        </a>
+        <nav class="main" aria-label="Navegação principal">
+          <a href="#posicionamento">Posicionamento</a>
+          <a href="#quem-faz">Quem faz</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#sistemas">Sistemas</a>
+          <a href="#diagnostico">Diagnóstico</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#processo">Processo</a>
+          <a href="#faq">Perguntas</a>
+        </nav>
+        <a class="header-cta wa-cta" href="https://wa.me/5551993580077?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20HAWK%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Iniciar projeto no WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.58 1.74-1.16.27-.58.27-1.07.19-1.18-.08-.1-.23-.16-.48-.29"/></svg>
+          <span class="cta-label">Iniciar projeto</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="hero-kicker">Tecnologia com propósito</p>
+            <h1><span class="hline"><span class="hline-in">FAZEMOS</span></span><span class="hline"><span class="hline-in row2">ACONTECER</span></span></h1>
+            <p class="hero-pos">Seu site não vende. Sua operação é manual. E você passa o dia apagando incêndio em vez de vender.</p>
+            <p class="hero-txt">A HAWK é a empresa de soluções digitais de Bruno Amaral. Antes de qualquer ferramenta, ela olha o problema: conecta tecnologia, estratégia, comunicação e design para transformar o que hoje trava o seu negócio em presença que converte, operação organizada e venda que não depende de você estar no manual.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-wa wa-cta" data-note="heroWaNote" href="https://wa.me/5551993580077?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20HAWK%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.58 1.74-1.16.27-.58.27-1.07.19-1.18-.08-.1-.23-.16-.48-.29"/></svg>
+                Quero um projeto HAWK
+              </a>
+              <a class="btn btn-ghost" href="#portfolio">Explorar o portfólio</a>
+            </div>
+            <p class="wa-note" id="heroWaNote" role="status" aria-live="polite"></p>
+            <div class="hero-nums" aria-label="A HAWK em números reais">
+              <div class="num-item"><span class="n"><span data-count="5">0</span></span><span class="lbl">frentes de serviço em uma só equipe</span></div>
+              <div class="num-item"><span class="n"><span data-count="4">0</span></span><span class="lbl">sites completos no ar, no portfólio abaixo</span></div>
+              <div class="num-item"><span class="n"><span data-count="3">0</span></span><span class="lbl">perguntas no diagnóstico desta página</span></div>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="hero-panel-in">
+              <img src="1-5.webp" alt="Logotipo da HAWK: falcão em preto, branco e roxo sobre fundo escuro" width="836" height="651" />
+              <div class="hero-panel-cap">TECHNOLOGY • SOFTWARE • INTELLIGENCE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack">
+          <span>Fazemos acontecer <span class="sep">✦</span> </span><span>Tecnologia com propósito <span class="sep">✦</span> </span><span>O problema vem antes da ferramenta <span class="sep">✦</span> </span>
+        </div>
+      </div>
+
+      <!-- POSICIONAMENTO -->
+      <section id="posicionamento" class="has-ghost">
+        <svg class="ghost" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><text x="600" y="148" text-anchor="middle">PROPÓSITO</text></svg>
+        <div class="wrap">
+          <h2 class="rv-mask">Tecnologia com propósito, não tecnologia pela tecnologia.</h2>
+          <div class="pos-grid">
+            <div class="rv-mask">
+              <p class="pos-big">A essência é uma só: <em>aprender o que for necessário para resolver aquilo que precisa ser resolvido.</em></p>
+              <p class="lead">Nenhuma solução começa pela ferramenta da moda. Ela começa pelo problema, respeita o contexto e o momento de cada negócio, e só então escolhe a tecnologia certa para resolvê-lo.</p>
+            </div>
+            <div class="pos-side stag">
+              <div class="pos-item">
+                <h3>Por que existimos</h3>
+                <p>Transformar desafios de negócio em soluções digitais úteis e bem construídas, aproximando a tecnologia das necessidades reais de cada empresa.</p>
+              </div>
+              <div class="pos-item">
+                <h3>Para quem trabalhamos</h3>
+                <p>Empreendedores, profissionais e empresas que querem fortalecer a presença digital, profissionalizar processos ou tirar uma solução nova do papel.</p>
+              </div>
+              <div class="pos-item">
+                <h3>Como entregamos</h3>
+                <p>Funcionalidade, estética e estratégia na mesma decisão. Nada entra no projeto só porque está na moda, e nada fica de fora se resolve o problema.</p>
+              </div>
+            </div>
+          </div>
+          <div class="pillars stag" aria-label="Os quatro pilares da HAWK">
+            <div class="pillar"><span class="pn">i.</span><h3>TECNOLOGIA</h3><p>a base que sustenta a solução</p></div>
+            <div class="pillar"><span class="pn">ii.</span><h3>ESTRATÉGIA</h3><p>a direção antes da execução</p></div>
+            <div class="pillar"><span class="pn">iii.</span><h3>COMUNICAÇÃO</h3><p>a mensagem que conecta</p></div>
+            <div class="pillar"><span class="pn">iv.</span><h3>DESIGN</h3><p>a forma que gera valor</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- QUEM FAZ -->
+      <section id="quem-faz" class="has-ghost">
+        <svg class="ghost" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><text x="600" y="148" text-anchor="middle">QUEM FAZ</text></svg>
+        <div class="wrap">
+          <h2 class="rv-mask">Quem faz acontecer.</h2>
+          <p class="lead rv-mask">A HAWK não nasceu de uma ferramenta. Nasceu de uma trajetória — e de uma convicção que atravessou cada etapa dela: o problema vem antes da ferramenta.</p>
+          <div class="pos-grid">
+            <div class="rv-mask">
+              <p class="lead">Bruno Amaral traz uma década de experiência em comunicação e negócios digitais. A HAWK reúne essa experiência em marketing, vendas, design e tecnologia para criar soluções que acompanham a rotina de cada empresa.</p>
+              <p class="pos-big">Por isso a HAWK não começa pelo que está na moda. Começa pelo seu problema — <em>e aprende o que for preciso para resolvê-lo.</em></p>
+            </div>
+            <div class="pos-side stag">
+              <div class="pos-item">
+                <h3>Comunicação digital.</h3>
+                <p>Conhecer o público, escolher os canais certos e traduzir o valor da marca em mensagens claras.</p>
+              </div>
+              <div class="pos-item">
+                <h3>Marketing, vendas e gestão — o negócio.</h3>
+                <p>O contato com o cliente real: o que faz alguém comprar, o que trava uma venda e o que organiza — ou bagunça — uma operação.</p>
+              </div>
+              <div class="pos-item">
+                <h3>Treinamento — o método.</h3>
+                <p>Ensinar o que aprendeu: transformar experiência em processo, para que o resultado não dependa de uma pessoa só.</p>
+              </div>
+              <div class="pos-item">
+                <h3>Código, IA e automação — a ferramenta.</h3>
+                <p>A tecnologia como meio: programar, integrar e automatizar só depois de entender o problema — nunca antes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVIÇOS -->
+      <section id="servicos" class="has-ghost" style="padding-top:8px">
+        <svg class="ghost" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><text x="600" y="148" text-anchor="middle">FRENTES</text></svg>
+        <div class="wrap">
+          <h2 class="rv-mask">Cinco frentes. Um objetivo: fazer acontecer.</h2>
+          <p class="lead rv-mask">Abra cada frente para ver o que ela entrega, com exemplos do que entra no projeto. Se não souber por onde começar, o diagnóstico logo abaixo aponta o caminho a partir do seu momento.</p>
+          <div class="svc-list stag" id="svcList">
+            <div class="svc open">
+              <button class="svc-head" aria-expanded="true">
+                <span class="n">01</span><span class="t">Sites e experiências digitais</span><span class="plus" aria-hidden="true">+</span>
+              </button>
+              <div class="svc-body">
+                <div class="svc-body-in">
+                  <p>Seu site existe, mas não vende: o visitante entra, não entende e vai embora. A HAWK cria sites e experiências digitais que conduzem o cliente até o contato, a reserva ou a venda — com design que prende e cada tela com um motivo para existir.</p>
+                  <div class="svc-tags"><span>Sites institucionais</span><span>Landing pages</span><span>Portfólios</span><span>Experiências interativas</span><span>Design responsivo</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="svc">
+              <button class="svc-head" aria-expanded="false">
+                <span class="n">02</span><span class="t">Software e sistemas</span><span class="plus" aria-hidden="true">+</span>
+              </button>
+              <div class="svc-body">
+                <div class="svc-body-in">
+                  <p>Sua operação vive em planilha, papel e memória — e qualquer ausência vira bagunça. A HAWK constrói sistemas sob medida para clientes, pedidos, finanças e agendamentos, que se adaptam à sua rotina em vez de obrigar você a se adaptar a eles.</p>
+                  <div class="svc-tags"><span>Aplicações web</span><span>Gestão de clientes</span><span>Pedidos e finanças</span><span>Agendamentos</span><span>Ferramentas sob medida</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="svc">
+              <button class="svc-head" aria-expanded="false">
+                <span class="n">03</span><span class="t">Inteligência e automação</span><span class="plus" aria-hidden="true">+</span>
+              </button>
+              <div class="svc-body">
+                <div class="svc-body-in">
+                  <p>Você responde a mesma mensagem o dia todo e o acompanhamento comercial depende da sua memória. Com IA, integrações e automações, a HAWK tira o repetitivo da sua mão e devolve o seu tempo para o que faz o negócio andar.</p>
+                  <div class="svc-tags"><span>Inteligência artificial</span><span>Automações</span><span>Integrações</span><span>Organização de contatos</span><span>Apoio à decisão</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="svc">
+              <button class="svc-head" aria-expanded="false">
+                <span class="n">04</span><span class="t">Marca e comunicação</span><span class="plus" aria-hidden="true">+</span>
+              </button>
+              <div class="svc-body">
+                <div class="svc-body-in">
+                  <p>Sua marca parece uma empresa diferente em cada lugar: site, rede social e material não conversam. A HAWK alinha identidade, direção de arte e comunicação para o cliente reconhecer e confiar em você em qualquer canal.</p>
+                  <div class="svc-tags"><span>Identidade visual</span><span>Direção de arte</span><span>Materiais digitais</span><span>Redes sociais</span><span>Comunicação estratégica</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="svc">
+              <button class="svc-head" aria-expanded="false">
+                <span class="n">05</span><span class="t">IA para negócios locais</span><span class="plus" aria-hidden="true">+</span>
+              </button>
+              <div class="svc-body">
+                <div class="svc-body-in">
+                  <p>Seu negócio é local, mas o seu atendimento e a sua venda ainda dependem de você estar presente o tempo todo. A HAWK aplica inteligência artificial na rotina de quem vende na vizinhança: do primeiro contato ao retorno do cliente, com método — não com mágica.</p>
+                  <div class="svc-tags"><span>Abertura</span><span>Pesquisa de mercado</span><span>Precificação</span><span>Branding</span><span>Redes sociais</span><span>Conteúdo</span><span>Vendas orgânicas</span><span>Anúncios</span><span>Acompanhamento de vendas</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SISTEMAS -->
+      <section id="sistemas" class="has-ghost">
+        <svg class="ghost" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><text x="600" y="148" text-anchor="middle">SISTEMAS</text></svg>
+        <div class="wrap">
+          <h2 class="rv-mask">Sistemas que a HAWK já construiu.</h2>
+          <p class="lead rv-mask">Não são ideias de catálogo. São tipos de sistema que a HAWK já entregou de verdade — cada um nascido de um problema concreto de operação.</p>
+          <div class="ex-list">
+            <article class="ex-row rv-wipe-l">
+              <div><span class="tag">Hotelaria</span><h3>Sistemas de hotelaria</h3></div>
+              <p>Reservas, hóspedes e rotina da operação no mesmo lugar, para a recepção parar de apagar incêndio e voltar a receber bem.</p>
+            </article>
+            <article class="ex-row offset rv-wipe-r">
+              <div><span class="tag">Operação</span><h3>Gestão de pedidos</h3></div>
+              <p>Do pedido à entrega sem papel solto: o pedido entra, é acompanhado e é fechado sem se perder no caminho.</p>
+            </article>
+            <article class="ex-row rv-wipe-l">
+              <div><span class="tag">Comercial</span><h3>Catálogos comerciais</h3></div>
+              <p>Produtos organizados e fáceis de consultar, para o cliente encontrar o que procura e o vendedor vender sem improvisar.</p>
+            </article>
+            <article class="ex-row offset rv-wipe-r">
+              <div><span class="tag">Vendas</span><h3>Plataformas com pagamento integrado</h3></div>
+              <p>Venda e pagamento na mesma experiência, sem mandar o cliente para outro lugar no momento de pagar.</p>
+            </article>
+            <article class="ex-row rv-wipe-l">
+              <div><span class="tag">Inteligência</span><h3>Inteligência de preços</h3></div>
+              <p>Preço decidido com informação, não com achismo: o que o mercado pratica, o que o produto vale e onde dá para ganhar.</p>
+            </article>
+            <article class="ex-row offset rv-wipe-r">
+              <div><span class="tag">Mercado</span><h3>Monitoramento de mercado</h3></div>
+              <p>O movimento dos concorrentes e do mercado acompanhado de perto, para decidir antes — não depois que o cliente some.</p>
+            </article>
+          </div>
+          <p class="lead">Se o seu problema é operação, provavelmente já existe um caminho parecido com esse — e, se não existir, a HAWK constrói.</p>
+        </div>
+      </section>
+
+      <!-- DIAGNÓSTICO -->
+      <section class="diag has-ghost" id="diagnostico">
+        <svg class="ghost deep" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><text x="600" y="148" text-anchor="middle">DIAGNÓSTICO</text></svg>
+        <div class="wrap diag-grid">
+          <div class="diag-side rv-mask">
+            <h2>Diagnóstico do seu negócio</h2>
+            <p>Três perguntas sobre o seu momento. No fim, você recebe a frente que a HAWK recomenda para começar e o porquê dessa escolha a partir das suas respostas. O diagnóstico não envia nada sozinho: o próximo passo é o WhatsApp, com a conversa já montada a partir do seu resultado — você só toca no botão e continua por lá.</p>
+            <ol>
+              <li><span><strong>O seu momento.</strong> Onde o seu negócio está hoje.</span></li>
+              <li><span><strong>O que incomoda.</strong> O atrito que mais custa tempo ou cliente.</span></li>
+              <li><span><strong>A primeira vitória.</strong> O que a HAWK resolveria primeiro.</span></li>
+            </ol>
+          </div>
+          <div class="diag-box rv-circle" id="diagBox">
+            <div class="diag-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div id="diagContent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PORTFÓLIO -->
+      <section id="portfolio" class="has-ghost">
+        <svg class="ghost" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><text x="600" y="148" text-anchor="middle">PORTFÓLIO</text></svg>
+        <div class="wrap">
+          <h2 class="rv-mask" id="portfolioTitle">Veja o que a HAWK já faz acontecer.</h2>
+          <p class="lead rv-mask">Quatro sites completos e no ar, um para cada nicho: restaurante, clínica odontológica, advocacia e academia. Trate cada um como um lugar. Escolha um lugar no palco abaixo, teste a interação dele em miniatura e, quando quiser, entre no site de verdade.</p>
+
+          <div class="world-nav" role="tablist" aria-label="Escolha um lugar do portfólio">
+            <button class="place-tab" role="tab" aria-selected="true" data-place="wok" style="--pc:#d43a2f"><i></i>Wok Dourado</button>
+            <button class="place-tab" role="tab" aria-selected="false" data-place="odonto" style="--pc:#12a594"><i></i>Odonto Premium</button>
+            <button class="place-tab" role="tab" aria-selected="false" data-place="adv" style="--pc:#c9a227"><i></i>Vasconcellos &amp; Prado</button>
+            <button class="place-tab" role="tab" aria-selected="false" data-place="forja" style="--pc:#f06423"><i></i>FORJA</button>
+          </div>
+
+          <div class="stage rv-circle" id="stage" style="--pc:#d43a2f">
+            <div class="stage-media">
+              <img id="stageImg" src="1-6.jpg" alt="Prato chinês sendo finalizado no fogo alto de uma wok" width="780" height="600" />
+              <span class="shade" aria-hidden="true"></span>
+              <span class="stage-wipe" id="stageWipe" aria-hidden="true"></span>
+              <span class="stage-tag" id="stageTag">Restaurante · Site ao vivo</span>
+            </div>
+            <div class="stage-body">
+              <div id="stageSwap" class="stage-swap">
+                <span class="place-color" aria-hidden="true"></span>
+                <h3 id="stageName">Wok Dourado</h3>
+                <p class="stage-phrase" id="stagePhrase">“A mesa se monta na tela antes de o cliente sentar nela.”</p>
+                <p class="desc" id="stageDesc">Restaurante chinês com cardápio digital completo e montador interativo de mesa: o cliente escolhe os pratos, vê a mesa se formar e reserva pelo WhatsApp com o pedido já resumido.</p>
+              </div>
+
+              <div class="mini" data-mini="wok">
+                <h4>Teste em miniatura: monte a mesa</h4>
+                <p class="mini-sub">Toque nos pratos e veja a mesa se formar, como no site.</p>
+                <div class="chips">
+                  <button class="chip" aria-pressed="false" data-dish="Yakisoba da casa">Yakisoba da casa</button>
+                  <button class="chip" aria-pressed="false" data-dish="Frango xadrez">Frango xadrez</button>
+                  <button class="chip" aria-pressed="false" data-dish="Rolinho primavera">Rolinho primavera</button>
+                  <button class="chip" aria-pressed="false" data-dish="Arroz chop suey">Arroz chop suey</button>
+                </div>
+                <p class="mini-out" id="wokOut">Sua mesa está vazia. Escolha o primeiro prato.</p>
+              </div>
+
+              <div class="mini" data-mini="odonto" hidden>
+                <h4>Teste em miniatura: simulador de sorriso</h4>
+                <p class="mini-sub">Arraste e veja como o site conversa com quem tem receio de dentista.</p>
+                <div class="range-lbl"><span>Quanto o seu sorriso te incomoda hoje?</span><b id="odontoVal">5</b></div>
+                <input type="range" id="odontoRange" min="0" max="10" step="1" value="5" aria-label="Quanto o seu sorriso te incomoda, de 0 a 10" />
+                <p class="mini-out" id="odontoOut">Incômodo moderado: no site, você monta o plano de tratamento e vê os valores antes de agendar.</p>
+              </div>
+
+              <div class="mini" data-mini="adv" hidden>
+                <h4>Teste em miniatura: avaliador de caso</h4>
+                <p class="mini-sub">Escolha uma área e veja a primeira orientação que o site entrega.</p>
+                <div class="chips">
+                  <button class="chip" aria-pressed="false" data-area="trab">Trabalhista</button>
+                  <button class="chip" aria-pressed="false" data-area="fam">Família</button>
+                  <button class="chip" aria-pressed="false" data-area="emp">Empresarial</button>
+                </div>
+                <p class="mini-out" id="advOut">Selecione uma área para ver o primeiro passo.</p>
+              </div>
+
+              <div class="mini" data-mini="forja" hidden>
+                <h4>Teste em miniatura: monte sua semana</h4>
+                <p class="mini-sub">Toque nos dias em que você treinaria e monte a sua grade.</p>
+                <div class="chips">
+                  <button class="chip" aria-pressed="false" data-day="Segunda">Seg</button>
+                  <button class="chip" aria-pressed="false" data-day="Terça">Ter</button>
+                  <button class="chip" aria-pressed="false" data-day="Quarta">Qua</button>
+                  <button class="chip" aria-pressed="false" data-day="Quinta">Qui</button>
+                  <button class="chip" aria-pressed="false" data-day="Sexta">Sex</button>
+                  <button class="chip" aria-pressed="false" data-day="Sábado">Sáb</button>
+                </div>
+                <p class="mini-out" id="forjaOut">Nenhum dia escolhido ainda.</p>
+              </div>
+
+              <div class="stage-cta">
+                <a class="btn btn-solid" id="stageLink" href="wok.html" target="_blank" rel="noopener">Entrar no Wok Dourado <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="places">
+            <a class="place-card pc-wok rv-card" style="--pc:#d43a2f" href="wok.html" target="_blank" rel="noopener">
+              <span class="pc-media"><img src="1-6.jpg" alt="Prato chinês sendo finalizado no fogo alto de uma wok" width="780" height="600" loading="lazy" /></span>
+              <span class="pc-body">
+                <span class="pc-bar"></span>
+                <h3>Wok Dourado</h3>
+                <p class="pc-niche">Restaurante · Gastronomia</p>
+                <p class="pc-phrase">“A mesa se monta na tela antes de o cliente sentar nela.”</p>
+                <span class="pc-link">Visitar o site <span class="arr">→</span></span>
+              </span>
+            </a>
+            <a class="place-card pc-odonto rv-card" style="--pc:#12a594" href="odonto.html" target="_blank" rel="noopener">
+              <span class="pc-media"><img src="1-7.webp" alt="Consultório odontológico moderno e acolhedor" width="1100" height="586" loading="lazy" /></span>
+              <span class="pc-body">
+                <span class="pc-bar"></span>
+                <h3>Odonto Premium</h3>
+                <p class="pc-niche">Clínica odontológica · Saúde</p>
+                <p class="pc-phrase">“O paciente vê o plano e o preço antes de sentir qualquer medo.”</p>
+                <span class="pc-link">Visitar o site <span class="arr">→</span></span>
+              </span>
+            </a>
+            <a class="place-card pc-adv rv-card" style="--pc:#c9a227" href="prado.html" target="_blank" rel="noopener">
+              <span class="pc-media"><img src="1-8.jpg" alt="Escritório de advocacia clássico com biblioteca de madeira" width="1100" height="614" loading="lazy" /></span>
+              <span class="pc-body">
+                <span class="pc-bar"></span>
+                <h3>Vasconcellos &amp; Prado</h3>
+                <p class="pc-niche">Escritório de advocacia · Jurídico</p>
+                <p class="pc-phrase">“O caso chega organizado antes da primeira conversa.”</p>
+                <span class="pc-link">Visitar o site <span class="arr">→</span></span>
+              </span>
+            </a>
+            <a class="place-card pc-forja rv-card" style="--pc:#f06423" href="forja.html" target="_blank" rel="noopener">
+              <span class="pc-media"><img src="1-9.jpg" alt="Interior de academia premium com fileira de halteres" width="1100" height="880" loading="lazy" /></span>
+              <span class="pc-body">
+                <span class="pc-bar"></span>
+                <h3>FORJA</h3>
+                <p class="pc-niche">Academia · Estúdio fitness</p>
+                <p class="pc-phrase">“A semana de treino se monta antes da matrícula.”</p>
+                <span class="pc-link">Visitar o site <span class="arr">→</span></span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESSO -->
+      <section class="proc has-ghost" id="processo">
+        <svg class="ghost deep" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><text x="600" y="148" text-anchor="middle">JORNADA</text></svg>
+        <div class="wrap">
+          <h2 class="rv-mask">A jornada de um projeto, do briefing ao crescimento.</h2>
+          <p class="lead rv-mask">Role a página e acompanhe a linha: é assim que um projeto anda dentro da HAWK, etapa por etapa, sem improviso.</p>
+          <div class="tl" id="timeline">
+            <div class="tl-line" aria-hidden="true"><div class="tl-fill" id="tlFill"></div></div>
+            <div class="tl-steps">
+              <div class="tl-step">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="tn">Etapa 1</span>
+                <h3>Briefing</h3>
+                <p>Escuta e diagnóstico: antes de qualquer ferramenta, entendemos o seu negócio, o seu cliente e o problema que precisa ser resolvido.</p>
+              </div>
+              <div class="tl-step">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="tn">Etapa 2</span>
+                <h3>Protótipo</h3>
+                <p>Estratégia, proposta e construção: definimos a frente certa com escopo claro e montamos a experiência para você ver e aprovar antes da entrega.</p>
+              </div>
+              <div class="tl-step">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="tn">Etapa 3</span>
+                <h3>Entrega</h3>
+                <p>Publicamos e testamos no celular e no computador: cada tela pensada para converter, cada botão levando a uma conversa.</p>
+              </div>
+              <div class="tl-step">
+                <span class="dot" aria-hidden="true"></span>
+                <span class="tn">Etapa 4</span>
+                <h3>Crescimento</h3>
+                <p>A solução entra no ar e segue evoluindo junto com o seu negócio, com ajustes guiados pelo uso real dos seus clientes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXEMPLOS -->
+      <section id="exemplos" class="has-ghost">
+        <svg class="ghost" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><text x="600" y="148" text-anchor="middle">PRÁTICA</text></svg>
+        <div class="wrap">
+          <h2 class="rv-mask">Frentes que a HAWK já explorou.</h2>
+          <p class="lead rv-mask">Além do portfólio ao vivo, estas são frentes reais da apresentação da HAWK, em negócios de perfis bem diferentes.</p>
+          <div class="ex-list">
+            <article class="ex-row rv-wipe-l">
+              <div><span class="tag">Sites · Sistemas de gestão</span><h3>Soberania Studio</h3></div>
+              <p>Exploração de site e sistema de gestão para o negócio: presença digital e operação organizadas na mesma solução, em vez de ferramentas soltas.</p>
+            </article>
+            <article class="ex-row offset rv-wipe-r">
+              <div><span class="tag">Sites · Sistemas de gestão</span><h3>Super Fácil</h3></div>
+              <p>Site e sistema pensados para simplificar a rotina do negócio e o atendimento aos clientes, tirando peso do trabalho manual do dia a dia.</p>
+            </article>
+            <article class="ex-row rv-wipe-l">
+              <div><span class="tag">Identidade · Presença digital</span><h3>Bora Açaí</h3></div>
+              <p>Frente de identidade visual e presença digital: a marca ganhando forma, voz e consistência nos canais onde o cliente realmente está.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="has-ghost" style="padding-top:8px">
+        <svg class="ghost" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><text x="600" y="148" text-anchor="middle">DÚVIDAS</text></svg>
+        <div class="wrap">
+          <h2 class="rv-mask">Antes de fazer acontecer.</h2>
+          <div class="faq-list stag">
+            <details class="faq">
+              <summary>Quanto custa um projeto com a HAWK?<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>Depende do problema que vamos resolver: um site institucional, um sistema sob medida e uma automação têm escopos bem diferentes. A conversa inicial é sem compromisso. Você conta o que precisa e recebe uma proposta clara, sem letra miúda.</p></div>
+            </details>
+            <details class="faq">
+              <summary>Eu ainda não tenho nada. Por onde começo?<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>Pelo diagnóstico aqui do site: responda às 3 perguntas e a gente já sabe qual frente faz sentido para o seu momento. O problema vem antes da ferramenta, inclusive na hora de vender a solução.</p></div>
+            </details>
+            <details class="faq">
+              <summary>Vocês fazem só o site ou cuidam da marca também?<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>As duas coisas, e também sistemas, automações e IA aplicada ao negócio. A HAWK conecta tecnologia, estratégia, comunicação e design, então site, identidade e redes sociais nascem alinhados, não como peças soltas.</p></div>
+            </details>
+            <details class="faq">
+              <summary>Já tenho um site. Vale a pena refazer?<span class="plus" aria-hidden="true">+</span></summary>
+              <div class="faq-a"><p>Se ele não gera contato, reserva ou venda, ele é um cartão de visitas caro. A gente avalia o que você já tem, mostra onde ele perde clientes e propõe a evolução: às vezes é um ajuste, às vezes é uma experiência nova.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <section class="final">
+        <div class="wrap rv-circle">
+          <img class="mark" src="1-4.webp" alt="Símbolo da HAWK: falcão em preto, branco e roxo" width="445" height="430" />
+          <h2 class="rv-mask">FAZEMOS <span class="a">ACONTECER</span></h2>
+          <p class="rv-mask">Conte o seu problema. A HAWK transforma em solução.</p>
+          <a class="btn btn-wa rv-mask wa-cta" data-note="finalWaNote" href="https://wa.me/5551993580077?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20HAWK%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.58 1.74-1.16.27-.58.27-1.07.19-1.18-.08-.1-.23-.16-.48-.29"/></svg>
+            Falar pelo WhatsApp
+          </a>
+          <p class="wa-note wa-note-center" id="finalWaNote" role="status" aria-live="polite"></p>
+          <p class="slogan">TECHNOLOGY • SOFTWARE • INTELLIGENCE</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="#top" aria-label="HAWK, voltar ao topo">
+          <img src="1-4.webp" alt="" width="445" height="430" />
+          <span><span class="word">H<b>A</b>WK</span><small>FAZEMOS ACONTECER</small></span>
+        </a>
+        <nav aria-label="Rodapé">
+          <a href="#posicionamento">Posicionamento</a>
+          <a href="#quem-faz">Quem faz</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#sistemas">Sistemas</a>
+          <a href="#diagnostico">Diagnóstico</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#processo">Processo</a>
+        </nav>
+        <small>HAWK, soluções digitais de Bruno Amaral. Tecnologia com propósito: o problema vem antes da ferramenta.</small>
+      </div>
+    </footer>
+
+    <a class="wa-float wa-cta" href="https://wa.me/5551993580077?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20HAWK%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener" aria-label="Iniciar projeto no WhatsApp">
+      <svg viewBox="0 0 24 24" fill="#06280f" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.9-4.45 9.9-9.91A9.86 9.86 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.2 8.2 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23m4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.58 1.74-1.16.27-.58.27-1.07.19-1.18-.08-.1-.23-.16-.48-.29"/></svg>
+    </a>
+
+    <div class="cookies" id="cookies" role="dialog" aria-label="Aviso de cookies" aria-live="polite" hidden>
+      <p><strong>Cookies neste site.</strong> Usamos cookies para entender como você navega e melhorar a sua experiência, conforme a Lei Geral de Proteção de Dados (LGPD). Você pode aceitar ou rejeitar: os dois botões têm o mesmo peso, e a sua escolha vale para esta visita.</p>
+      <div class="ck-btns">
+        <button class="btn btn-solid" id="ckAccept" type="button">Aceitar cookies</button>
+        <button class="btn ck-reject" id="ckReject" type="button">Rejeitar cookies</button>
+      </div>
+    </div>
+
+    <script>
+      var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ---------- WhatsApp: número em uma única constante + feedback ao clicar ---------- */
+      var WA_NUMBER = '5551993580077';
+      function waUrl(text){ return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text); }
+      window.__waUrl = waUrl;
+      function wireWaFeedback(link, note){
+        if (!link || !note) return;
+        var timer = null, left = false;
+        function onLeave(){ left = true; }
+        link.addEventListener('click', function(){
+          left = false;
+          note.innerHTML = '<span class="wa-state">Abrindo o WhatsApp…</span>';
+          note.classList.add('show');
+          window.addEventListener('blur', onLeave);
+          document.addEventListener('visibilitychange', onLeave);
+          clearTimeout(timer);
+          timer = setTimeout(function(){
+            window.removeEventListener('blur', onLeave);
+            document.removeEventListener('visibilitychange', onLeave);
+            if (!left && !document.hidden) {
+              note.innerHTML = '<span class="wa-state">Abrindo o WhatsApp…</span> Se não abrir, <a href="' + link.href + '" target="_blank" rel="noopener">toque aqui</a>.';
+            }
+          }, 1600);
+        });
+      }
+      window.__wireWaFeedback = wireWaFeedback;
+      (function(){
+        /* Todos os botões de contato usam a mesma constante e a mesma mensagem-base */
+        var baseMsg = 'Olá! Vim pelo site da HAWK e quero conversar sobre um projeto.';
+        document.querySelectorAll('a.wa-cta').forEach(function(a){ a.href = waUrl(baseMsg); });
+        var shared = null;
+        document.querySelectorAll('a.wa-cta').forEach(function(a){
+          var id = a.getAttribute('data-note');
+          var note = id ? document.getElementById(id) : null;
+          if (!note) {
+            if (!shared) {
+              shared = document.createElement('p');
+              shared.className = 'wa-note';
+              shared.setAttribute('role', 'status');
+              shared.setAttribute('aria-live', 'polite');
+              shared.style.cssText = 'position:fixed;left:16px;right:16px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;background:var(--panel2);border:1px solid var(--line2);border-left:4px solid var(--wa);padding:14px 18px;margin:0;max-width:420px';
+              document.body.appendChild(shared);
+            }
+            note = shared;
+          }
+          wireWaFeedback(a, note);
+        });
+      })();
+
+      /* ---------- Abertura cinematográfica: sequência do falcão e entrega da página ---------- */
+      (function(){
+        var loader = document.getElementById('loader');
+        if (!loader) return;
+        if (REDUCED) { loader.style.display = 'none'; document.body.classList.add('entered'); return; }
+        var done = false;
+        function hide(){
+          if (done) return; done = true;
+          loader.classList.add('done');
+          document.body.classList.add('entered');
+          setTimeout(function(){ loader.style.display = 'none'; }, 1020);
+        }
+        window.addEventListener('load', function(){ setTimeout(hide, 1500); });
+        setTimeout(hide, 2400);
+      })();
+
+      /* ---------- Transições de cena ao rolar (máscara, círculo, wipes, stagger) ---------- */
+      (function(){
+        var els = Array.prototype.slice.call(document.querySelectorAll('.rv-mask,.rv-circle,.rv-wipe-l,.rv-wipe-r,.rv-card,.stag'));
+        function showAll(){ els.forEach(function(e){ e.classList.add('in'); }); }
+        if (REDUCED) { showAll(); return; }
+        var pending = els.slice();
+        function check(){
+          var vh = window.innerHeight;
+          pending = pending.filter(function(e){
+            var r = e.getBoundingClientRect();
+            if (r.top < vh * .94 && r.bottom > 0) { e.classList.add('in'); return false; }
+            return true;
+          });
+        }
+        var ticking = false;
+        function request(){ if (!ticking) { ticking = true; requestAnimationFrame(function(){ ticking = false; check(); }); } }
+        window.addEventListener('scroll', request, { passive: true });
+        window.addEventListener('resize', request);
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+          }, { threshold: 0, rootMargin: '0px 0px -4% 0px' });
+          els.forEach(function(e){ io.observe(e); });
+        }
+        check();
+        /* Trava de segurança: nenhum conteúdo fica preso invisível */
+        setTimeout(showAll, 1400);
+      })();
+
+      /* ---------- Contadores: só números reais do site ---------- */
+      (function(){
+        var nums = document.querySelectorAll('[data-count]');
+        function setFinal(el){ el.textContent = el.getAttribute('data-count'); }
+        if (REDUCED || !('IntersectionObserver' in window)) { nums.forEach(setFinal); return; }
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if (!en.isIntersecting) return;
+            var el = en.target; io.unobserve(el);
+            var target = Number(el.getAttribute('data-count')), t0 = null;
+            function step(ts){
+              if (!t0) t0 = ts;
+              var p = Math.min(1, (ts - t0) / 800);
+              el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+              if (p < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+          });
+        }, { threshold: .4 });
+        nums.forEach(function(el){ io.observe(el); });
+      })();
+
+      /* ---------- Marquee: trilha duplicada p/ loop contínuo ---------- */
+      (function(){
+        var t = document.getElementById('marqueeTrack');
+        t.innerHTML += t.innerHTML;
+      })();
+
+      /* ---------- WhatsApp flutuante: nunca cobrir marquee, título do portfólio ou CTAs ---------- */
+      (function(){
+        var wa = document.querySelector('.wa-float');
+        if (!wa) return;
+        var zones = [
+          document.querySelector('.marquee'),
+          document.getElementById('portfolioTitle'),
+          document.querySelector('.hero-ctas'),
+          document.querySelector('.final .btn'),
+          document.getElementById('cookies')
+        ].filter(Boolean);
+        var ticking = false;
+        function update(){
+          ticking = false;
+          var vh = window.innerHeight, pad = 6;
+          var r = wa.getBoundingClientRect();
+          var hit = zones.some(function(z){
+            if (z.id === 'cookies' && (z.hidden || z.classList.contains('gone'))) return false;
+            var zr = z.getBoundingClientRect();
+            if (zr.bottom <= 0 || zr.top >= vh) return false;
+            return r.left - pad < zr.right && r.right + pad > zr.left && r.top - pad < zr.bottom && r.bottom + pad > zr.top;
+          });
+          wa.classList.toggle('wa-hidden', hit);
+          wa.setAttribute('aria-hidden', hit ? 'true' : 'false');
+          wa.tabIndex = hit ? -1 : 0;
+        }
+        function request(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+        window.addEventListener('scroll', request, { passive: true });
+        window.addEventListener('resize', request);
+        update();
+        window.__waZonesUpdate = update;
+      })();
+
+      /* ---------- Cookies ANPD/LGPD: aceitar e rejeitar com o mesmo destaque ---------- */
+      (function(){
+        var box = document.getElementById('cookies');
+        if (!box) return;
+        var shown = false;
+        function show(){
+          if (shown) return;
+          shown = true;
+          box.hidden = false;
+          requestAnimationFrame(function(){ requestAnimationFrame(function(){ box.classList.add('show'); if (window.__waZonesUpdate) window.__waZonesUpdate(); }); });
+        }
+        /* Todas as larguras (mobile e desktop): o banner só aparece depois que os
+           CTAs do hero saem da tela, para nunca cobrir "Quero um projeto HAWK" /
+           "Explorar o portfólio" nem o resultado do diagnóstico. */
+        var ctas = document.querySelector('.hero-ctas');
+        var hero = document.querySelector('.hero');
+        var check = function(){
+          var past = false;
+          if (ctas) past = ctas.getBoundingClientRect().bottom <= 0;
+          else if (hero) past = hero.getBoundingClientRect().bottom <= 0;
+          else past = window.scrollY > window.innerHeight;
+          if (past) {
+            window.removeEventListener('scroll', check);
+            window.removeEventListener('resize', check);
+            show();
+          }
+        };
+        window.addEventListener('scroll', check, { passive: true });
+        window.addEventListener('resize', check);
+        check();
+        function close(){
+          box.classList.remove('show');
+          setTimeout(function(){ box.classList.add('gone'); box.hidden = true; if (window.__waZonesUpdate) window.__waZonesUpdate(); }, 500);
+        }
+        document.getElementById('ckAccept').addEventListener('click', close);
+        document.getElementById('ckReject').addEventListener('click', close);
+      })();
+
+      /* ---------- Acordeão de serviços ---------- */
+      (function(){
+        function setBody(svc){
+          var body = svc.querySelector('.svc-body');
+          body.style.maxHeight = svc.classList.contains('open') ? body.scrollHeight + 'px' : '0px';
+        }
+        document.querySelectorAll('.svc').forEach(function(svc){
+          var head = svc.querySelector('.svc-head');
+          setBody(svc);
+          head.addEventListener('click', function(){
+            var willOpen = !svc.classList.contains('open');
+            document.querySelectorAll('.svc.open').forEach(function(o){
+              o.classList.remove('open');
+              o.querySelector('.svc-head').setAttribute('aria-expanded','false');
+              setBody(o);
+            });
+            if (willOpen) {
+              svc.classList.add('open');
+              head.setAttribute('aria-expanded','true');
+              setBody(svc);
+            }
+          });
+        });
+        window.addEventListener('resize', function(){
+          document.querySelectorAll('.svc.open').forEach(setBody);
+        });
+      })();
+
+      /* ---------- Diagnóstico: 3 perguntas, resultado visual personalizado ---------- */
+      (function(){
+        var QUESTIONS = [
+          {
+            step: 'Pergunta 1 de 3 · O seu momento',
+            q: 'Qual é o momento do seu negócio hoje?',
+            opts: [
+              { t: 'Estou começando do zero', s: 'Ainda não tenho presença digital', svc: 'site' },
+              { t: 'Já existo, mas pareço amador', s: 'Tenho redes ou um site que não passa confiança', svc: 'marca' },
+              { t: 'Vendo bem, mas a operação é bagunçada', s: 'Perco tempo com tarefas manuais e controles soltos', svc: 'sistema' },
+              { t: 'Quero vender mais com menos esforço', s: 'Preciso automatizar atendimento e acompanhamento', svc: 'ia' }
+            ]
+          },
+          {
+            step: 'Pergunta 2 de 3 · O que incomoda',
+            q: 'O que mais te incomoda hoje?',
+            opts: [
+              { t: 'Cliente não me encontra ou não confia', s: 'Minha presença digital não convence', svc: 'site' },
+              { t: 'Minha marca não tem identidade', s: 'Cada material sai de um jeito', svc: 'marca' },
+              { t: 'Controlo tudo em planilha e papel', s: 'Pedidos, clientes e agenda sem um sistema', svc: 'sistema' },
+              { t: 'Respondo as mesmas mensagens o dia todo', s: 'Atendimento e follow-up manuais', svc: 'ia' }
+            ]
+          },
+          {
+            step: 'Pergunta 3 de 3 · A primeira vitória',
+            q: 'Se a HAWK resolvesse uma coisa primeiro, seria…',
+            opts: [
+              { t: 'Um site que vira cliente', s: 'Presença profissional que converte', svc: 'site' },
+              { t: 'Uma marca forte e consistente', s: 'Identidade que o cliente reconhece', svc: 'marca' },
+              { t: 'Um sistema que organiza tudo', s: 'Operação sob controle em um só lugar', svc: 'sistema' },
+              { t: 'Automação trabalhando por mim', s: 'IA e integrações cuidando do repetitivo', svc: 'automacao' }
+            ]
+          }
+        ];
+        var SERVICES = {
+          site:     { name: 'Sites e experiências digitais', why: 'Suas respostas apontam para presença que converte: um site ou experiência digital com design profissional e cada tela pensada para transformar visita em contato, reserva ou venda.' },
+          sistema:  { name: 'Software e sistemas', why: 'Suas respostas apontam para organização: um sistema sob medida para clientes, pedidos, finanças e agendamentos, com a operação inteira sob controle em um só lugar.' },
+          automacao:{ name: 'Inteligência e automação', why: 'Suas respostas apontam para tempo de volta: IA, integrações e automações cuidando das tarefas repetitivas e do acompanhamento comercial enquanto você toca o negócio.' },
+          ia:       { name: 'IA para negócios locais', why: 'Suas respostas apontam para venda local com método: IA aplicada à rotina do seu negócio — do primeiro contato ao acompanhamento — para vender mais sem depender de você estar no manual o tempo todo.' },
+          marca:    { name: 'Marca e comunicação', why: 'Suas respostas apontam para força de marca: identidade visual, direção de arte e comunicação alinhadas, para o cliente reconhecer e confiar no seu negócio em qualquer canal.' }
+        };
+        var ORDER = ['site','sistema','automacao','ia','marca'];
+        var box = document.getElementById('diagContent');
+        var bars = document.querySelectorAll('.diag-progress i');
+        var answers = [], current = 0;
+
+        function scores(){
+          var sc = { site:0, sistema:0, automacao:0, ia:0, marca:0 };
+          answers.forEach(function(a, i){ sc[a.svc] += (i === 2 ? 2 : 1); });
+          return sc;
+        }
+        function winnerKey(sc){
+          var best = 'site', max = -1;
+          ORDER.forEach(function(k){ if (sc[k] > max) { max = sc[k]; best = k; } });
+          return best;
+        }
+        function setBars(){
+          bars.forEach(function(b, i){ b.classList.toggle('done', i < answers.length); });
+        }
+        function renderQuestion(){
+          var item = QUESTIONS[current];
+          setBars();
+          var html = '<div class="diag-anim"><p class="diag-step">' + item.step + '</p><h3 class="diag-q">' + item.q + '</h3><div class="diag-opts">';
+          item.opts.forEach(function(o, i){
+            html += '<button class="diag-opt" data-i="' + i + '">' + o.t + '<small>' + o.s + '</small></button>';
+          });
+          html += '</div>';
+          if (current > 0) html += '<div class="diag-nav"><button class="diag-back" id="diagBack" type="button">← Voltar</button></div>';
+          html += '</div>';
+          box.innerHTML = html;
+          box.querySelectorAll('.diag-opt').forEach(function(btn){
+            btn.addEventListener('click', function(){
+              answers[current] = QUESTIONS[current].opts[Number(btn.getAttribute('data-i'))];
+              answers.length = current + 1;
+              current++;
+              if (current < QUESTIONS.length) renderQuestion(); else renderResult();
+            });
+          });
+          var back = document.getElementById('diagBack');
+          if (back) back.addEventListener('click', function(){ current--; answers.length = current; renderQuestion(); });
+        }
+        function renderResult(){
+          bars.forEach(function(b){ b.classList.add('done'); });
+          var sc = scores(), key = sc.ia >= 2 ? 'ia' : winnerKey(sc), svc = SERVICES[key];
+          var maxScore = 4;
+          var whyHtml = answers.map(function(a, i){
+            return '<li><b>' + (i + 1) + '.</b><span>' + QUESTIONS[i].q.replace('Se a HAWK resolvesse uma coisa primeiro, seria…','Primeira vitória') + ' Você respondeu: <em>' + a.t + '</em>.</span></li>';
+          }).join('');
+          var scoreHtml = ORDER.map(function(k){
+            var pct = Math.round(sc[k] / maxScore * 100);
+            return '<div class="score-row' + (k === key ? ' win' : '') + '"><span>' + SERVICES[k].name + '</span>' +
+              '<span class="score-track"><span class="score-fill" data-w="' + pct + '"></span></span>' +
+              '<span class="score-pts">' + sc[k] + ' pt' + (sc[k] === 1 ? '' : 's') + '</span></div>';
+          }).join('');
+          var lines = answers.map(function(a, i){ return (i + 1) + ') ' + QUESTIONS[i].q + ' ' + a.t; }).join('\n');
+          var msg = 'Olá! Fiz o diagnóstico no site da HAWK.\n\n' + lines + '\n\nA frente indicada para mim foi: ' + svc.name + '. Quero conversar sobre isso!';
+          var waLink = window.__waUrl(msg);
+          box.innerHTML =
+            '<div class="diag-result diag-anim">' +
+            '<p class="rec-label">Diagnóstico concluído · Frente recomendada</p>' +
+            '<h3>' + svc.name + '</h3>' +
+            '<ul class="why">' + whyHtml + '</ul>' +
+            '<p style="color:var(--muted);margin:16px 0 0">' + svc.why + '</p>' +
+            '<div class="diag-scores" aria-label="Placar das suas respostas por frente">' + scoreHtml + '</div>' +
+            '<div class="diag-actions">' +
+            '<a class="btn btn-wa wa-cta" id="diagWaCta" href="' + waLink + '" target="_blank" rel="noopener">Conversar sobre o meu diagnóstico</a>' +
+            '<button class="diag-back" id="diagRestart" type="button" style="min-height:56px">Refazer o diagnóstico</button>' +
+            '</div>' +
+            '<p class="wa-note" id="diagWaNote" role="status" aria-live="polite"></p>' +
+            '<p style="color:var(--muted2);font-size:.88rem;margin:12px 0 0">Nada é enviado daqui: o diagnóstico fica nesta página. O botão abre o WhatsApp com o resumo pronto para você revisar e enviar.</p>' +
+            '</div>';
+          requestAnimationFrame(function(){ requestAnimationFrame(function(){
+            box.querySelectorAll('.score-fill').forEach(function(f){
+              f.style.width = f.getAttribute('data-w') + '%';
+            });
+          }); });
+          if (window.__wireWaFeedback) window.__wireWaFeedback(document.getElementById('diagWaCta'), document.getElementById('diagWaNote'));
+          document.getElementById('diagRestart').addEventListener('click', function(){
+            answers = []; current = 0; renderQuestion();
+          });
+          if (window.__waZonesUpdate) window.__waZonesUpdate();
+        }
+        renderQuestion();
+      })();
+
+      /* ---------- Portfólio-mundo: palco dos 4 lugares ---------- */
+      (function(){
+        var PLACES = {
+          wok: {
+            color: '#d43a2f', name: 'Wok Dourado', tag: 'Restaurante · Site ao vivo',
+            phrase: '“A mesa se monta na tela antes de o cliente sentar nela.”',
+            desc: 'Restaurante chinês com cardápio digital completo e montador interativo de mesa: o cliente escolhe os pratos, vê a mesa se formar e reserva pelo WhatsApp com o pedido já resumido.',
+            img: '1-6.jpg', alt: 'Prato chinês sendo finalizado no fogo alto de uma wok',
+            url: 'wok.html',
+            cta: 'Entrar no Wok Dourado'
+          },
+          odonto: {
+            color: '#12a594', name: 'Odonto Premium', tag: 'Clínica odontológica · Site ao vivo',
+            phrase: '“O paciente vê o plano e o preço antes de sentir qualquer medo.”',
+            desc: 'Clínica odontológica com simulador interativo de tratamento: o paciente monta o próprio plano, confere os valores com transparência e agenda a avaliação pelo WhatsApp.',
+            img: '1-7.webp', alt: 'Consultório odontológico moderno e acolhedor',
+            url: 'odonto.html',
+            cta: 'Entrar na Odonto Premium'
+          },
+          adv: {
+            color: '#c9a227', name: 'Vasconcellos & Prado', tag: 'Advocacia · Site ao vivo',
+            phrase: '“O caso chega organizado antes da primeira conversa.”',
+            desc: 'Escritório de advocacia com avaliador interativo de caso: em um minuto, o visitante entende a própria situação, conhece as áreas de atuação e inicia a consulta pelo WhatsApp com o caso já organizado.',
+            img: '1-8.jpg', alt: 'Escritório de advocacia clássico com biblioteca de madeira',
+            url: 'prado.html',
+            cta: 'Entrar em Vasconcellos & Prado'
+          },
+          forja: {
+            color: '#f06423', name: 'FORJA', tag: 'Academia · Site ao vivo',
+            phrase: '“A semana de treino se monta antes da matrícula.”',
+            desc: 'Estúdio fitness com montador interativo de plano: o aluno combina modalidades, confere a grade de horários, compara planos e fecha a matrícula pelo WhatsApp sem sair do site.',
+            img: '1-9.jpg', alt: 'Interior de academia premium com fileira de halteres',
+            url: 'forja.html',
+            cta: 'Entrar na FORJA'
+          }
+        };
+        var stage = document.getElementById('stage');
+        var img = document.getElementById('stageImg');
+        var tag = document.getElementById('stageTag');
+        var swap = document.getElementById('stageSwap');
+        var name = document.getElementById('stageName');
+        var phrase = document.getElementById('stagePhrase');
+        var desc = document.getElementById('stageDesc');
+        var link = document.getElementById('stageLink');
+        var tabs = document.querySelectorAll('.place-tab');
+        var wipe = document.getElementById('stageWipe');
+        var imgTimer = null;
+        function select(key){
+          var p = PLACES[key]; if (!p) return;
+          tabs.forEach(function(t){ t.setAttribute('aria-selected', t.getAttribute('data-place') === key ? 'true' : 'false'); });
+          stage.style.setProperty('--pc', p.color);
+          if (!REDUCED && wipe) {
+            wipe.style.background = p.color;
+            wipe.classList.remove('go'); void wipe.offsetWidth; wipe.classList.add('go');
+          }
+          clearTimeout(imgTimer);
+          imgTimer = setTimeout(function(){ img.src = p.img; img.alt = p.alt; }, REDUCED ? 0 : 190);
+          tag.textContent = p.tag;
+          name.textContent = p.name;
+          phrase.textContent = p.phrase;
+          desc.textContent = p.desc;
+          link.href = p.url;
+          link.innerHTML = p.cta + ' <span aria-hidden="true">→</span>';
+          document.querySelectorAll('[data-mini]').forEach(function(m){ m.hidden = m.getAttribute('data-mini') !== key; });
+          swap.classList.remove('stage-swap'); void swap.offsetWidth; swap.classList.add('stage-swap');
+        }
+        tabs.forEach(function(t){ t.addEventListener('click', function(){ select(t.getAttribute('data-place')); }); });
+
+        /* Mini Wok: montar a mesa */
+        var wokSel = [];
+        var wokOut = document.getElementById('wokOut');
+        document.querySelectorAll('[data-dish]').forEach(function(chip){
+          chip.addEventListener('click', function(){
+            var d = chip.getAttribute('data-dish');
+            var on = chip.getAttribute('aria-pressed') === 'true';
+            chip.setAttribute('aria-pressed', on ? 'false' : 'true');
+            if (on) wokSel = wokSel.filter(function(x){ return x !== d; }); else wokSel.push(d);
+            wokOut.innerHTML = wokSel.length
+              ? 'Sua mesa tem <strong>' + wokSel.length + (wokSel.length === 1 ? ' prato' : ' pratos') + '</strong>: ' + wokSel.join(', ') + '. No site, essa mesa vira uma reserva no WhatsApp.'
+              : 'Sua mesa está vazia. Escolha o primeiro prato.';
+          });
+        });
+
+        /* Mini Odonto: medidor de incômodo */
+        var oRange = document.getElementById('odontoRange');
+        var oVal = document.getElementById('odontoVal');
+        var oOut = document.getElementById('odontoOut');
+        function oText(v){
+          if (v <= 3) return 'Incômodo baixo: no site, você conhece os tratamentos com calma e agenda quando fizer sentido.';
+          if (v <= 6) return 'Incômodo moderado: no site, você monta o plano de tratamento e vê os valores antes de agendar.';
+          return 'Incômodo alto: no site, o simulador mostra o caminho do tratamento e o agendamento sai em poucos toques.';
+        }
+        oRange.addEventListener('input', function(){
+          oVal.textContent = oRange.value;
+          oOut.textContent = oText(Number(oRange.value));
+        });
+
+        /* Mini Advocacia: avaliador */
+        var advOut = document.getElementById('advOut');
+        var ADV = {
+          trab: 'Caso <strong>trabalhista</strong>: o primeiro passo é reunir contrato, holerites e mensagens. No site, o avaliador organiza isso antes da consulta.',
+          fam: 'Caso de <strong>família</strong>: o primeiro passo é mapear documentos e o que está em disputa. No site, o avaliador organiza isso antes da consulta.',
+          emp: 'Caso <strong>empresarial</strong>: o primeiro passo é revisar contratos e prazos em aberto. No site, o avaliador organiza isso antes da consulta.'
+        };
+        document.querySelectorAll('[data-area]').forEach(function(chip){
+          chip.addEventListener('click', function(){
+            document.querySelectorAll('[data-area]').forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+            chip.setAttribute('aria-pressed','true');
+            advOut.innerHTML = ADV[chip.getAttribute('data-area')];
+          });
+        });
+
+        /* Mini FORJA: montar a semana */
+        var forjaSel = [];
+        var forjaOut = document.getElementById('forjaOut');
+        document.querySelectorAll('[data-day]').forEach(function(chip){
+          chip.addEventListener('click', function(){
+            var d = chip.getAttribute('data-day');
+            var on = chip.getAttribute('aria-pressed') === 'true';
+            chip.setAttribute('aria-pressed', on ? 'false' : 'true');
+            if (on) forjaSel = forjaSel.filter(function(x){ return x !== d; }); else forjaSel.push(d);
+            forjaOut.innerHTML = forjaSel.length
+              ? '<strong>' + forjaSel.length + (forjaSel.length === 1 ? ' treino' : ' treinos') + ' na semana</strong>: ' + forjaSel.join(', ') + '. No site, essa grade vira matrícula pelo WhatsApp.'
+              : 'Nenhum dia escolhido ainda.';
+          });
+        });
+      })();
+
+      /* ---------- Tipografia gigante de fundo: desliza devagar conforme a rolagem ---------- */
+      (function(){
+        var ghosts = document.querySelectorAll('.ghost');
+        if (!ghosts.length || REDUCED) return;
+        var ticking = false;
+        function update(){
+          ticking = false;
+          ghosts.forEach(function(g){
+            var r = g.parentElement.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > window.innerHeight) return;
+            var p = (window.innerHeight - r.top) / (window.innerHeight + r.height);
+            p = Math.max(0, Math.min(1, p));
+            g.style.setProperty('--gx', ((p - .5) * 64).toFixed(1) + 'px');
+          });
+        }
+        function request(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+        window.addEventListener('scroll', request, { passive: true });
+        window.addEventListener('resize', request);
+        update();
+      })();
+
+      /* ---------- Linha do tempo guiada pela rolagem ---------- */
+      (function(){
+        var tl = document.getElementById('timeline');
+        var fill = document.getElementById('tlFill');
+        var steps = tl.querySelectorAll('.tl-step');
+        var ticking = false;
+        function update(){
+          ticking = false;
+          var r = tl.getBoundingClientRect();
+          var vh = window.innerHeight;
+          var p = (vh * .78 - r.top) / Math.max(1, r.height);
+          p = Math.max(0, Math.min(1, p));
+          var vertical = window.innerWidth <= 760;
+          fill.style.transform = vertical ? 'scaleY(' + p + ')' : 'scaleX(' + p + ')';
+          steps.forEach(function(s, i){ s.classList.toggle('on', p >= (i + .5) / steps.length); });
+        }
+        function request(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+        window.addEventListener('scroll', request, { passive: true });
+        window.addEventListener('resize', request);
+        update();
+      })();
+    </script>
+  <script>
+(()=>{
+const studio=/studio(?:\.html)?$/.test(location.pathname);
+const send=v=>parent.postMessage(v,'*')
+window.hawkPreview=url=>{
+ if(studio&&parent!==window){send('brief');return {}}
+ let modal=document.createElement('dialog')
+ modal.style.cssText='position:fixed;inset:0;margin:auto;background:#191919;color:white;width:min(400px,92vw);padding:26px;border:1px solid #555;border-radius:18px;font:15px/1.6 Arial'
+ modal.innerHTML='<strong>Prévia da mensagem</strong><pre style="white-space:pre-wrap;max-height:45vh;overflow:auto;font:inherit;margin:15px 0"></pre>Esta é uma demonstração. Nenhuma mensagem foi enviada.<br><button style="margin-top:18px;background:white;color:black;border-radius:24px;padding:10px 20px" onclick="this.parentNode.close()">Voltar ao site</button>'
+ modal.querySelector('pre').textContent=new URLSearchParams(String(url).split('?')[1]||'').get('text')||''
+ document.body.append(modal);modal.showModal();modal.onclose=()=>modal.remove();return {}
+}
+document.addEventListener('click',e=>{
+ let a=e.target.closest('a');if(!a)return
+ let u=a.getAttribute('href')||''
+ if(a.classList.contains('wa-cta'))return; if(/^(#simular|https?:|tel:|mailto:)/.test(u)||a.classList.contains('wa-cta')){e.preventDefault();e.stopImmediatePropagation();window.hawkPreview(u)}
+ if(parent!==window&&/^(wok|prado|odonto|forja)\.html$/.test(u)){e.preventDefault();e.stopImmediatePropagation();send(u.split('.')[0])}
+},true)
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))send('close')})
+let dest=new URLSearchParams(location.search).get('ir')
+document.getElementById('introSkip')?.click()
+if(dest)window.addEventListener('load',()=>requestAnimationFrame(()=>{let section=document.getElementById(dest);if(section)window.scrollTo({top:section.getBoundingClientRect().top+window.scrollY-90,behavior:'instant'})}))
+})()
+</script></body>
+</html>

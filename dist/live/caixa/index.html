@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self';connect-src 'none';img-src 'self' blob: data:;script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';font-src 'self' data:;object-src 'none';form-action 'none';frame-src 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d101a"><title>Meu Financeiro</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:#0b0f19;color:#edf0fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -30%,#291c49 0%,transparent 55%),#0b0f19;min-height:100vh}
+main{max-width:1160px;margin:auto;padding:32px 22px 70px}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-bottom:22px}.brand{font-size:26px;font-weight:800;letter-spacing:-.8px}.brand b{color:#ab86ff}.sub,.hint{color:#929bb0;font-size:13px;line-height:1.5}.hint{margin:5px 0 0}button,input,select{font:inherit}button{cursor:pointer;border:0}.btn{padding:11px 15px;border-radius:10px;font-weight:650;background:#25283a;color:#f2efff;border:1px solid #35384c}.btn:hover{filter:brightness(1.15)}.primary{background:#8656e7;border-color:#8656e7;color:#fff}.tiny{font-size:12px;padding:6px 10px}.danger{color:#ff9ba7}.layout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.card{background:#151925;border:1px solid #292e40;border-radius:17px;padding:22px;min-width:0}.hero{background:linear-gradient(130deg,#25203b,#181a2b);border-color:#514070}.label{color:#a2a7b9;font-size:13px}.amount{font-size:30px;line-height:1.3;letter-spacing:-1px;font-weight:800;margin:12px 0}.purple{color:#bda2ff}.green{color:#73ddac}.red{color:#ff8b9e}.section{margin-top:19px}.two{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.section-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 16px}h2{font-size:18px;letter-spacing:-.3px;margin:0}h3{font-size:14px;margin:0;color:#a7afc2;font-weight:600}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.mini{padding:16px;background:#101522;border:1px solid #292e3e;border-radius:12px}.mini .amount{font-size:23px;margin:8px 0}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:13px}label{color:#a9b0c3;font-size:13px}input,select{color:#f3f0ff;background:#101522;border:1px solid #33394d;padding:11px;border-radius:9px;width:100%;min-width:0}input:focus,select:focus{outline:2px solid #8151d0;outline-offset:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.wide{grid-column:1/-1}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:570px;text-align:left}th{color:#929bb0;font-size:12px;font-weight:600}th,td{padding:12px 8px;border-bottom:1px solid #292e3f}td{font-size:13px}td:last-child,th:last-child{text-align:right;white-space:nowrap}td:nth-child(4){font-variant-numeric:tabular-nums;white-space:nowrap}.tag{border-radius:6px;padding:5px 7px;background:#282d3e;font-size:11px}.tag.ok{color:#83d7b0;background:#193c32}.tag.wait{color:#ffbd83;background:#453020}.tag.future{color:#c4a5ff;background:#302344}.notice{border:1px solid #4a3d67;background:#1c1930;color:#bdafd9;border-radius:11px;padding:13px 16px;font-size:12px;line-height:1.55}.toolbar{display:flex;flex-wrap:wrap;gap:8px}.footer{margin-top:22px;text-align:center;color:#747f96;font-size:12px}.hidden{display:none!important}@media(max-width:800px){.layout,.two{grid-template-columns:1fr}.layout{gap:10px}.mini-grid{gap:9px}.card{padding:17px}.amount{font-size:27px}main{padding:23px 13px 55px}}@media(max-width:390px){.mini-grid{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+.period-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.period-tools select{width:auto;min-width:125px}.period-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.period-tile{background:#101522;border:1px solid #292e3e;padding:16px;border-radius:12px}.period-tile .amount{font-size:23px;margin:9px 0}.year-summary{width:100%;min-width:680px}.year-summary tbody tr.selected{background:#25203b}.year-summary tbody tr{cursor:pointer}.year-summary td:last-child,.year-summary th:last-child{text-align:right}@media(max-width:800px){.period-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.period-tools select{flex:1;min-width:110px}}@media(max-width:390px){.period-grid{grid-template-columns:1fr}}
+
+.analytics-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.analytics-toolbar select{width:auto;min-width:145px}.analytics-bars{display:grid;gap:13px;padding-top:6px}.bar-entry{display:grid;gap:6px}.bar-line{display:flex;justify-content:space-between;gap:10px;font-size:13px}.bar-track{height:12px;border-radius:10px;background:#282d3e;overflow:hidden}.bar-fill{height:100%;background:#9972ed;border-radius:10px}.chart-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chart-donut{width:190px;height:190px;border-radius:50%;margin:auto;position:relative;background:conic-gradient(#363044 0% 100%)}.chart-donut:after{content:'';position:absolute;inset:35px;border-radius:50%;background:#151925}.chart-legend{display:grid;gap:8px;margin-top:14px}.legend-line{font-size:12px;display:flex;gap:9px;align-items:center;justify-content:space-between}.legend-dot{width:10px;height:10px;border-radius:3px;flex:none}.category-line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #292e3f}.category-line strong{font-size:13px}.backup-actions{display:flex;gap:8px;flex-wrap:wrap}.backup-status{font-size:12px;color:#9aa4ba}.category-add{display:flex;gap:9px;align-items:center}.category-add input{max-width:340px}@media(max-width:800px){.chart-pair{grid-template-columns:1fr}} 
+.main-overview .card{padding:19px;min-height:120px}.main-overview .amount{font-size:27px;margin:12px 0 4px}.main-overview .card .sub{font-size:12px}.safety-note{margin:2px 0 14px}.advanced-details{padding:18px 22px}.advanced-details summary{cursor:pointer;font-size:14px;font-weight:700;color:#bda2ff;list-style-position:inside}.advanced-details[open] summary{margin-bottom:12px}.advanced-details .mini-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.main-overview .hero{background:linear-gradient(130deg,#25203b,#181a2b)}@media(max-width:800px){.main-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.main-overview .card{min-height:110px}.main-overview .amount{font-size:23px}.advanced-details .mini-grid{grid-template-columns:1fr}}@media(max-width:390px){.main-overview{grid-template-columns:1fr}}
+.main-overview{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:800px){.main-overview{grid-template-columns:1fr}} 
+.pending-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#101522;border:1px solid #292e3e;padding:12px 14px;margin-bottom:12px;border-radius:10px}.pending-summary span:first-child{color:#a9b0c3;font-size:13px}.pending-summary strong{font-size:19px;color:#ff9ba7;font-variant-numeric:tabular-nums}.pending-summary .hint{margin-left:auto}
+.auth-overlay{position:fixed;inset:0;z-index:1000;background:#0b0f19;display:flex;align-items:center;justify-content:center;padding:20px}.auth-panel{background:#151925;border:1px solid #39314e;border-radius:18px;max-width:460px;width:100%;padding:26px}.auth-panel h2{font-size:22px;margin:0 0 12px}.auth-panel p{color:#a9b0c3;line-height:1.5;font-size:13px}.auth-panel .btn{width:100%;margin-top:10px}.auth-error{font-size:13px;color:#ff9ba7;margin-top:12px}.auth-error:empty{display:none}.auth-overlay.hidden{display:none!important}.sync-actions{display:flex;gap:8px;flex-wrap:wrap}.sync-actions .btn{flex:1}.sync-note{font-size:12px;color:#9da7be}
+.main-overview{grid-template-columns:repeat(3,minmax(0,1fr))}.main-overview .card{min-width:0}@media(max-width:800px){.main-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:390px){.main-overview{grid-template-columns:1fr}}
+.transfer-grid{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:end;gap:12px}.transfer-grid .field{margin-bottom:0}.transfer-grid button{min-height:42px}.transfer-history{margin-top:14px;padding-top:12px;border-top:1px solid #292e40}.transfer-history summary{cursor:pointer;color:#bda2ff;font-size:13px}.transfer-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #292e40;font-size:13px}.transfer-row .hint{margin:0}@media(max-width:800px){.transfer-grid{grid-template-columns:1fr 1fr}.transfer-grid button{grid-column:1/-1}}@media(max-width:430px){.transfer-grid{grid-template-columns:1fr}}
+.transaction-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.transaction-filters select{width:auto;max-width:210px;min-width:140px}.transaction-filters label{font-size:12px}.transaction-filters select:focus{outline-offset:0}@media(max-width:800px){.transaction-filters{width:100%}.transaction-filters select{flex:1;min-width:120px;max-width:none}}@media(max-width:430px){.transaction-filters label{width:100%}.transaction-filters select{width:100%;flex:none}}
+.carry-summary{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 14px;border:1px solid #3d345b;border-radius:10px;background:#211b32;margin:0 0 12px;font-size:12px}.carry-summary span:first-child{color:#bca4ec}.carry-summary strong{font-size:13px}.carry-summary span:last-child{color:#a7a9bb}.overdue-label{display:block;color:#d6b3ff;font-size:11px;margin-top:4px}
+.settle-modal{position:fixed;inset:0;background:#0b0f19e8;display:flex;justify-content:center;align-items:center;padding:15px;z-index:900}.settle-modal.hidden{display:none!important}.settle-panel{width:min(100%,510px);max-height:95vh;overflow:auto;border-radius:18px;background:#181b2b;border:1px solid #49396a;padding:24px;box-shadow:0 20px 70px #0007}.settle-amounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.settle-amounts>div{border:1px solid #32364b;border-radius:10px;padding:9px;display:grid;gap:8px}.settle-amounts small{color:#aab2cc}.settle-amounts strong{font-size:16px}.settlement-line{color:#b5a0e2;font-size:11px;margin-top:5px;display:block}
+</style></head><body><div class="auth-overlay" id="authOverlay"><section class="auth-panel" id="loginPanel"><h2>◈ Meu Financeiro</h2><p>Entre com seu usuário privado para acessar os dados sincronizados.</p><div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Seu e-mail"></div><div class="field"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Sua senha"></div><button class="btn primary" id="loginButton">Entrar</button><p class="auth-error" id="authError"></p><p class="sync-note">Dados antigos do navegador não serão enviados sem sua autorização.</p></section><section class="auth-panel hidden" id="importPanel"><h2>Primeira sincronização</h2><p id="importMessage">Sua conta ainda não possui dados financeiros na nuvem.</p><div class="sync-actions"><button class="btn primary" id="importLocalCloud">Importar dados deste navegador</button><button class="btn" id="startCloudEmpty">Iniciar banco vazio</button></div><button class="btn tiny" id="changeAccount">Trocar conta</button><p class="auth-error" id="importError"></p><p class="sync-note">Se os dados mais completos estiverem em outro navegador, não importe por este. Entre pelo navegador que tem os lançamentos corretos.</p></section></div><main id="appMain" hidden>
+<header><div><div class="brand">◈ Meu <b>Financeiro</b></div><p class="hint">Dinheiro recebido é diferente de dinheiro prometido.</p></div><div class="toolbar"><button class="btn" id="export">↓ Exportar cópia</button><button class="btn" id="import">↑ Importar</button><input id="importFile" type="file" accept="application/json" hidden><button class="btn primary" id="new">+ Lançamento</button><button class="btn tiny" id="logoutButton">Sair</button></div></header>
+<p class="hint safety-note" id="saveStatus" role="status" aria-live="polite">Verificando salvamento local…</p>
+<section class="section layout main-overview">
+<div class="card hero"><h3>Saldo disponível</h3><div class="amount" id="balance"></div><div class="sub">Digital + espécie, sem a reserva</div></div>
+<div class="card"><h3>Digital (banco / Pix)</h3><div class="amount" id="digitalBalance"></div></div>
+<div class="card"><h3>Em espécie (carteira)</h3><div class="amount" id="cashBalance"></div></div>
+<div class="card"><h3>Entradas futuras</h3><div class="amount purple" id="future"></div></div>
+<div class="card"><h3>Reserva de emergência</h3><div class="amount" id="reserveDisplay"></div><div class="sub" id="reserveStatus">A pagar</div></div>
+</section>
+<section class="section card transfer-card"><div class="section-head"><h2>Transferir dinheiro</h2><span class="hint">Digital, espécie e reserva</span></div><div class="transfer-grid"><div class="field"><label for="transferFrom">De onde sai</label><select id="transferFrom"><option value="digital">Digital (banco / Pix)</option><option value="cash">Espécie (carteira)</option><option value="reserve">Reserva de emergência</option></select></div><div class="field"><label for="transferTo">Para onde vai</label><select id="transferTo"><option value="cash">Espécie (carteira)</option><option value="digital">Digital (banco / Pix)</option><option value="reserve">Reserva de emergência</option></select></div><div class="field"><label for="transferAmount">Valor (R$)</label><input id="transferAmount" inputmode="decimal" placeholder="0,00"></div><button class="btn primary" id="makeTransfer">Transferir</button></div><p class="hint">A transferência diminui um saldo e aumenta o outro no mesmo valor. Não conta como receita ou despesa.</p><div id="transferFeedback" class="hint" role="status" aria-live="polite"></div><details class="transfer-history"><summary>Histórico de transferências</summary><div id="transferHistory" class="section"></div></details></section>
+<details class="section card advanced-details"><summary>Configurações</summary>
+<div class="section"><div class="field"><label>Ajuste inicial digital (R$)</label><input id="initial" inputmode="decimal"></div><div class="field"><label>Ajuste inicial em espécie (R$)</label><input id="initialCash" inputmode="decimal"></div><button class="btn primary" id="saveConfig">Salvar ajustes</button><p class="hint">Ajustes são saldos anteriores ao histórico, não receitas. Lançamentos antigos foram classificados como digitais por padrão; você pode editar a origem de cada um.</p></div>
+
+</details>
+<section class="section card"><div class="section-head"><h2>Controle por mês e total do ano</h2><div class="period-tools"><label for="periodMonth">Mês</label><select id="periodMonth"></select><label for="periodYear">Ano</label><select id="periodYear"></select></div></div>
+<div class="period-grid"><div class="period-tile"><h3>Entradas recebidas no mês</h3><div class="amount green" id="monthIncome"></div></div><div class="period-tile"><h3>Despesas pagas no mês</h3><div class="amount red" id="monthExpense"></div></div><div class="period-tile"><h3>Resultado realizado do mês</h3><div class="amount" id="monthNet"></div></div><div class="period-tile"><h3>Disponível previsto após as contas</h3><div class="amount purple" id="monthProjected"></div></div></div>
+
+<div class="section-head section"><h2>Resumo anual — <span id="yearLabel"></span></h2></div><div class="period-grid"><div class="period-tile"><h3>Entradas recebidas no ano</h3><div class="amount green" id="yearIncome"></div></div><div class="period-tile"><h3>Despesas pagas no ano</h3><div class="amount red" id="yearExpense"></div></div><div class="period-tile"><h3>Resultado realizado do ano</h3><div class="amount" id="yearNet"></div></div><div class="period-tile"><h3>Disponível previsto ao fim do ano</h3><div class="amount purple" id="yearProjected"></div></div></div>
+<div class="table-wrap section"><table class="year-summary"><thead><tr><th>Mês</th><th>Recebido</th><th>Pago</th><th>Resultado realizado</th><th>Disponível após contas</th></tr></thead><tbody id="yearRows"></tbody></table></div>
+<p class="hint">O disponível previsto considera entradas futuras e contas pendentes, mas exclui dinheiro transferido para a reserva de emergência. Transferências da reserva de volta para digital ou espécie aumentam o disponível. Nenhuma transferência conta como receita ou despesa.</p></section>
+<section class="section card" id="analytics"><div class="section-head"><h2>Análise de gastos</h2><div class="analytics-toolbar"><label for="analyticsMode">Período</label><select id="analyticsMode"><option value="month">Mês selecionado</option><option value="year">Ano selecionado</option></select><label for="analyticsStatus">Situação</label><select id="analyticsStatus"><option value="done">Somente despesas pagas</option><option value="all">Pagas e pendentes</option><option value="pending">Somente pendentes</option></select></div></div><div class="chart-pair"><div><h3>Onde estou gastando mais?</h3><p class="hint">Categorias ordenadas pelo maior valor no período.</p><div id="categoryBars" class="analytics-bars"></div></div><div><h3>Distribuição de despesas</h3><div id="categoryDonut" class="chart-donut" role="img" aria-label="Distribuição das despesas por categoria"></div><div id="categoryLegend" class="chart-legend"></div></div></div></section>
+<section class="section two"><div class="card"><div class="section-head"><h2>Lançamentos do mês selecionado</h2><div class="transaction-filters"><label for="filter">Situação</label><select id="filter"><option value="all">Todos</option><option value="pending">Contas pendentes</option><option value="paid">Despesas pagas</option><option value="received">Entradas recebidas</option><option value="future">Entradas futuras</option></select><label for="categoryFilter">Categoria</label><select id="categoryFilter"><option value="all">Todas as categorias</option></select></div></div><div class="pending-summary"><span>Despesas em aberto até este mês</span><strong id="pendingMonthTotal">R$ 0,00</strong><span class="hint" id="pendingMonthCount"></span></div>
+<div class="carry-summary" id="carrySummary"><span>De meses anteriores</span><strong id="carryReceivable"></strong><strong id="carryPayable"></strong><span id="carryCount"></span></div><div class="table-wrap"><table><thead><tr><th>Descrição</th><th>Tipo</th><th>Origem</th><th>Categoria</th><th>Status</th><th>Valor</th><th>Ações</th></tr></thead><tbody id="transactions"></tbody></table></div></div>
+<div class="card" id="formCard"><div class="section-head"><h2 id="formTitle">Novo lançamento</h2></div><div class="fields"><div class="field wide"><label>Descrição</label><input id="desc" placeholder="Ex.: Mercado ou pagamento recebido" maxlength="100"></div><div class="field"><label>Tipo</label><select id="type"><option value="expense">Despesa</option><option value="income">Entrada</option></select></div><div class="field"><label>Valor (R$)</label><input id="amount" inputmode="decimal" placeholder="0,00"></div><div class="field"><label>Origem do dinheiro</label><select id="account"><option value="digital">Digital (banco / Pix)</option><option value="cash">Em espécie (carteira)</option></select></div><div class="field"><label>Categoria</label><select id="category"></select></div><div class="field"><label for="status">Situação do lançamento</label><select id="status"><option value="pending">A pagar</option><option value="done">Pago</option></select></div><div class="field"><label for="date">Data prevista / origem</label><input id="date" type="date"></div><div class="field" id="completedDateField"><label for="completedDate">Data do pagamento / recebimento</label><input id="completedDate" type="date"></div><div class="wide"><button class="btn primary" id="saveEntry" style="width:100%">Adicionar lançamento</button><button class="btn hidden" id="cancel" style="width:100%;margin-top:8px">Cancelar edição</button></div></div></div></section>
+<section class="section card"><div class="section-head"><h2>Minhas categorias</h2><span class="hint">Categorias personalizadas para receitas e despesas</span></div><div class="category-add"><input id="newCategory" maxlength="50" placeholder="Nova categoria, ex.: Alimentação"><button class="btn primary" id="addCategory">+ Criar categoria</button></div><div id="categoryList" class="section"></div><p class="hint">Ao excluir uma categoria, seus lançamentos serão movidos para “Sem categoria”, sem alterar os valores.</p></section>
+<section class="section card"><div class="section-head"><h2>Backups e recuperação</h2><button class="btn danger" id="reset">Restaurar dados iniciais</button></div><p class="hint"><strong>Automático:</strong> o aplicativo salva seus dados e mantém até 30 versões de recuperação neste navegador. <strong>Opcional, manual:</strong> baixar uma cópia JSON para guardar fora deste dispositivo. As versões locais não são um backup na nuvem e podem desaparecer se os dados do navegador forem apagados.</p><div class="backup-actions section"><button class="btn" id="restoreBackup">Restaurar cópia automática</button><button class="btn" id="export2">Exportar cópia externa (JSON)</button></div><p id="backupStatus" class="backup-status section">Verificando cópias locais...</p></section>
+<div class="footer">Meu Financeiro · BRL · Cálculos realizados em centavos para evitar erros de arredondamento</div><div class="settle-modal hidden" id="settleModal"><div class="settle-panel"><div class="section-head"><h2 id="settleHeading">Registrar pagamento parcial</h2><button class="btn tiny" id="closeSettle">Fechar</button></div><p id="settleDescription" class="hint"></p><div class="settle-amounts"><div><small>Valor original</small><strong id="settleOriginal"></strong></div><div><small>Já realizado</small><strong id="settlePaid"></strong></div><div><small>Restante</small><strong id="settleRemaining"></strong></div></div><div class="fields section"><div class="field"><label for="settleMode">Como registrar</label><select id="settleMode"><option value="amount">Valor em R$</option><option value="percent">Porcentagem do saldo pendente</option></select></div><div class="field"><label for="settleValue">Valor / porcentagem</label><input id="settleValue" inputmode="decimal" placeholder="0,00"></div><div class="field"><label for="settleAccount">Dinheiro em</label><select id="settleAccount"><option value="digital">Digital (banco / Pix)</option><option value="cash">Espécie (carteira)</option></select></div><div class="field"><label for="settleDate">Data efetiva</label><input id="settleDate" type="date"></div></div><p class="hint" id="settlePreview">Informe o valor para calcular o restante.</p><p class="auth-error" id="settleError"></p><button class="btn primary" id="confirmSettle" style="width:100%">Confirmar movimentação</button></div></div></main>
+
+<script>
+(()=>{'use strict';
+const KEY='financeiro-shiro-v1',get=id=>document.getElementById(id);
+
+const cloudClient=null;
+let cloudUser=null,cloudReady=false,cloudQueue=Promise.resolve();
+function hideAuth(){get('authOverlay').classList.add('hidden');get('appMain').hidden=false}
+function showAuth(){get('authOverlay').classList.remove('hidden');get('appMain').hidden=true}
+function cloudError(msg){get('saveStatus').style.color='#ff8b9e';get('saveStatus').textContent='⚠ Não sincronizado: '+msg+' · cópia local preservada'}
+function persistCloud(snapshot){
+ if(!cloudClient||!cloudReady||!cloudUser)return;
+ const copy=JSON.parse(JSON.stringify(snapshot)),uid=cloudUser.id;
+ cloudQueue=cloudQueue.then(async()=>{const {error}=await cloudClient.from('financeiro_estado').upsert({user_id:uid,dados:copy,atualizado_em:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;get('saveStatus').style.color='#73ddac';get('saveStatus').textContent='✓ Salvo na nuvem · '+new Date().toLocaleString('pt-BR')}).catch(e=>{cloudError(e.message||'erro de conexão');console.error(e)});
+ return cloudQueue;
+}
+const money=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const parse=v=>{v=String(v).trim().replace(/\s|R\$/g,'');if(!/^[\d.,]+$/.test(v))return NaN;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');else if((v.match(/\./g)||[]).length>1)v=v.replace(/\./g,'');let x=Number(v);return Number.isFinite(x)?Math.round(x*100):NaN};
+const seed=()=>({version:1,initial:250000,initialCash:0,reserve:0,transfers:[],reserveExpenseMigrated2026:true,items:[{id:'ex1',description:'Internet',amount:12000,type:'expense',status:'pending',baseline:false,date:new Date().toISOString().slice(0,10)}]});
+const valid=s=>s&&s.version===1&&Number.isSafeInteger(s.initial)&&s.initial>=0&&Number.isSafeInteger(s.reserve)&&s.reserve>=0&&(s.initialCash===undefined||(Number.isSafeInteger(s.initialCash)&&s.initialCash>=0))&&(s.transfers===undefined||(Array.isArray(s.transfers)&&s.transfers.every(t=>t&&Number.isSafeInteger(t.amount)&&t.amount>0&&['cash','digital','reserve'].includes(t.from)&&['cash','digital','reserve'].includes(t.to)&&t.from!==t.to)))&&Array.isArray(s.items)&&s.items.length<10000&&s.items.every(i=>i&&typeof i.id==='string'&&typeof i.description==='string'&&i.description.length<=100&&Number.isSafeInteger(i.amount)&&i.amount>0&&['income','expense'].includes(i.type)&&['pending','done'].includes(i.status)&&typeof i.baseline==='boolean'&&typeof i.date==='string'&&(i.account===undefined||['digital','cash'].includes(i.account)))&&new Set(s.items.map(i=>i.id)).size===s.items.length;
+let state, startupHadSavedData=false, startupRecoveredSeed=false;
+try{
+ const raw=localStorage.getItem(KEY);
+ startupHadSavedData=raw!==null;
+ const candidate=raw?JSON.parse(raw):null;
+ if(valid(candidate))state=candidate;
+ else{state=seed();startupRecoveredSeed=true}
+}catch(e){state=seed();startupRecoveredSeed=true;console.warn('Dados existentes não puderam ser carregados; original preservado',e)}
+let editing=null;
+
+const RESERVE_ID='reserva-emergencia-2026',RESERVE_MIGRATION_BACKUP='financeiro-shiro-before-reserve-expense-v1';
+function moveReserveToExpense(data){
+ if(data.reserveExpenseMigrated2026)return;
+ const existing=data.items.find(i=>i.id===RESERVE_ID)||
+ data.items.find(i=>i.type==='expense'&&/reserva\s+(de\s+)?emerg[eê]ncia/i.test(i.description));
+ if(data.reserve>0){
+  // A previous manual reserve expense takes priority, never duplicate it.
+  if(!existing){
+   try{if(!localStorage.getItem(RESERVE_MIGRATION_BACKUP))localStorage.setItem(RESERVE_MIGRATION_BACKUP,JSON.stringify(data))}
+   catch(e){console.warn('Não foi possível preservar os dados anteriores à migração da reserva',e);return}
+   data.items.push({id:RESERVE_ID,description:'Reserva de emergência',amount:data.reserve,type:'expense',status:'pending',baseline:false,date:'2026-11-23',category:'Reserva'});
+  }
+  data.reserve=0;
+ }
+ data.reserveExpenseMigrated2026=true;
+}
+moveReserveToExpense(state);
+const starterCategories=['Sem categoria','Reserva','Moradia','Alimentação','Transporte','Saúde','Educação','Lazer','Assinaturas','Família','Pessoal','Trabalho','Outras receitas'];
+if(!Array.isArray(state.categories))state.categories=starterCategories.slice();
+state.categories=[...new Set(['Sem categoria',...state.categories.filter(x=>typeof x==='string'&&x.trim()&&x.length<=50)])];
+function isReserveCategory(name){return typeof name==='string'&&/reserva/i.test(name.normalize('NFD').replace(/[\u0300-\u036f]/g,''))}
+function categoryOf(item){if(typeof item.category==='string'&&state.categories.includes(item.category))return item.category;let name=item.description.toLowerCase();if(/spotify|netflix|assinatura/.test(name))return 'Assinaturas';if(/luz|casa|aluguel|internet/.test(name))return 'Moradia';if(/cabelo/.test(name))return 'Pessoal';if(/mãe|ana |sarinha|bruno|márcia/.test(name))return 'Família';if(item.type==='income')return 'Outras receitas';return 'Sem categoria'}
+for(const item of state.items){if(!item.category||!state.categories.includes(item.category))item.category=categoryOf(item)}
+
+const monthNames=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const today=new Date();let selectedYear=today.getFullYear(),selectedMonth=today.getMonth();
+const monthSelect=get('periodMonth'),yearSelect=get('periodYear');monthNames.forEach((name,m)=>{let o=new Option(name,String(m));monthSelect.add(o)});monthSelect.value=String(selectedMonth);
+function updateYears(){let years=new Set([2026,2027,today.getFullYear(),selectedYear,...state.items.map(i=>Number(i.date.slice(0,4))).filter(Number.isFinite)]);yearSelect.replaceChildren();for(let year of [...years].sort((a,b)=>b-a)){let o=new Option(String(year),String(year));yearSelect.add(o)}yearSelect.value=String(selectedYear)}
+const periodKey=(year,month)=>String(year)+'-'+String(month+1).padStart(2,'0');
+const effectiveDate=i=>i.completedDate||i.date;
+const isInstallment=i=>Boolean(i.parentId);
+function installmentsOf(i){return state.items.filter(x=>x.parentId===i.id&&x.status==='done')}
+function paidOf(i,key=null){return sum(installmentsOf(i).filter(x=>key===null||effectivePeriod(x)<=key))}
+function remainingOf(i,key=null){if(isInstallment(i))return 0;if(i.status==='done')return key!==null&&effectivePeriod(i)>key?i.amount:0;return Math.max(0,i.amount-paidOf(i,key))}
+function pendingValue(i,key){return Math.max(0,remainingOf(i,key))}
+
+const effectivePeriod=i=>effectiveDate(i).slice(0,7);
+const originalPeriod=i=>(i.originDate||i.date).slice(0,7);
+const stillOpenAt=(i,key)=>!i.baseline&&!isInstallment(i)&&originalPeriod(i)<=key&&pendingValue(i,key)>0;
+function stats(items){let active=items.filter(i=>!i.baseline),received=sum(active.filter(i=>i.type==='income'&&i.status==='done')),paid=sum(active.filter(i=>i.type==='expense'&&i.status==='done')),incoming=sum(active.filter(i=>i.type==='income'&&i.status==='pending').map(i=>({...i,amount:remainingOf(i)}))),bills=sum(active.filter(i=>i.type==='expense'&&i.status==='pending').map(i=>({...i,amount:remainingOf(i)})));return{received,paid,net:received-paid,projectedChange:received+incoming-paid-bills}}
+function periodItems(year,month){const key=periodKey(year,month);return state.items.filter(i=>i.status==='done'?effectivePeriod(i)===key:originalPeriod(i)===key)}
+function monthlyStats(year,month){const key=periodKey(year,month);return stats(state.items.filter(i=>i.status==='done'&&effectivePeriod(i)===key))}
+function monthOpenTotals(key){return state.items.filter(i=>stillOpenAt(i,key)).map(i=>({...i,amount:pendingValue(i,key)}))}
+function reserveTransferNetAt(key){
+ // Only transfers between the reserve and spendable accounts affect spendable money.
+ // Digital <-> cash changes the account split, not the aggregate.
+ return (state.transfers||[]).filter(t=>t.date&&t.date.slice(0,7)<=key).reduce((net,t)=>
+   net+(t.to==='reserve'?-t.amount:0)+(t.from==='reserve'?t.amount:0),0);
+}
+function monthProjectionAt(key){
+ if(key<'2026-11')return null;
+ const completed=state.items.filter(i=>i.status==='done'&&effectivePeriod(i)<=key);
+ const pending=monthOpenTotals(key);
+ const realized=sum(completed.filter(i=>i.type==='income'&&!i.baseline))-sum(completed.filter(i=>i.type==='expense'&&!i.baseline));
+ const forecast=sum(pending.filter(i=>i.type==='income'))-sum(pending.filter(i=>i.type==='expense'));
+ return state.initial+(state.initialCash||0)+realized+forecast+reserveTransferNetAt(key);
+}
+const baselineMonth='2026-11';
+function projectedBalanceAt(year,month){return monthProjectionAt(periodKey(year,month))}
+function displayBalance(id,value){get(id).textContent=value===null?'—':money(value);get(id).classList.toggle('red',value!==null&&value<0)}
+function drawPeriods(){updateYears();let selected=monthlyStats(selectedYear,selectedMonth);for(let [id,value] of Object.entries({monthIncome:selected.received,monthExpense:selected.paid,monthNet:selected.net})){get(id).textContent=money(value);get(id).classList.toggle('red',value<0)}displayBalance('monthProjected',projectedBalanceAt(selectedYear,selectedMonth));let yearItems=state.items.filter(i=>i.status==='done'&&effectivePeriod(i).startsWith(String(selectedYear)+'-')),annual=stats(yearItems);get('yearLabel').textContent=String(selectedYear);for(let [id,value] of Object.entries({yearIncome:annual.received,yearExpense:annual.paid,yearNet:annual.net})){get(id).textContent=money(value);get(id).classList.toggle('red',value<0)}displayBalance('yearProjected',projectedBalanceAt(selectedYear,11));let body=get('yearRows');body.replaceChildren();monthNames.forEach((name,m)=>{let t=monthlyStats(selectedYear,m),tr=document.createElement('tr');if(m===selectedMonth)tr.className='selected';let forecast=projectedBalanceAt(selectedYear,m);[name,money(t.received),money(t.paid),money(t.net),forecast===null?'—':money(forecast)].forEach(x=>tr.append(cell('td',x)));tr.onclick=()=>{selectedMonth=m;monthSelect.value=String(m);draw()};body.append(tr)})}
+monthSelect.onchange=()=>{selectedMonth=Number(monthSelect.value);draw()};yearSelect.onchange=()=>{selectedYear=Number(yearSelect.value);draw()};
+const sum=a=>a.reduce((s,i)=>s+i.amount,0);
+const accountOf=i=>i.account==='cash'?'cash':'digital';
+const accountBalance=account=>{
+ if(!['digital','cash','reserve'].includes(account))return 0;
+ let balance=account==='cash'?(state.initialCash||0):account==='digital'?state.initial:0;
+ for(const i of state.items){
+  if(i.baseline||i.status!=='done')continue;
+  if(account==='reserve'){
+   if(isReserveCategory(categoryOf(i)))balance+=(i.type==='expense'?1:-1)*i.amount;
+  }else if(accountOf(i)===account){
+   balance+=(i.type==='income'?1:-1)*i.amount;
+  }
+ }
+ for(const t of (state.transfers||[])){
+  if(t.from===account)balance-=t.amount;
+  if(t.to===account)balance+=t.amount;
+ }
+ return balance;
+};
+const totals=()=>{let a=state.items,real=accountBalance('digital')+accountBalance('cash'),pending=sum(a.filter(i=>i.type==='expense'&&i.status==='pending').map(i=>({...i,amount:remainingOf(i)}))),future=sum(a.filter(i=>i.type==='income'&&i.status==='pending').map(i=>({...i,amount:remainingOf(i)})));return{balance:real,pending,future,totalWithIncome:real+future,afterBills:real-pending,freeNow:real-pending,freeFuture:real-pending+future}};
+const cell=(tag,txt)=>{let e=document.createElement(tag);e.textContent=txt;return e};
+function draw(){drawPeriods();drawCategories();syncCategoryFilter();drawAnalytics();drawTransferHistory();let t=totals();for(let k of ['balance','future']){get(k).textContent=money(t[k]);get(k).classList.toggle('red',t[k]<0)}for(const [id,a] of [['digitalBalance','digital'],['cashBalance','cash']]){let val=accountBalance(a);get(id).textContent=money(val);get(id).classList.toggle('red',val<0)}let reserveMovements=state.items.filter(i=>!i.baseline&&isReserveCategory(categoryOf(i))),reserveSaved=accountBalance('reserve'),reserveWaiting=sum(reserveMovements.filter(i=>i.type==='expense'&&i.status==='pending').map(i=>({...i,amount:remainingOf(i)})));get('reserveDisplay').textContent=money(reserveSaved);get('reserveDisplay').classList.toggle('red',reserveSaved<0);get('reserveStatus').textContent=reserveWaiting>0?money(reserveWaiting)+' ainda por separar':'Total já separado';get('initial').value=(state.initial/100).toFixed(2).replace('.',',');get('initialCash').value=((state.initialCash||0)/100).toFixed(2).replace('.',',');let currentKey=periodKey(selectedYear,selectedMonth),openAtMonth=monthOpenTotals(currentKey),pendingMonth=openAtMonth.filter(i=>i.type==='expense'),carry=openAtMonth.filter(i=>originalPeriod(i)<currentKey),carryIncome=carry.filter(i=>i.type==='income'),carryExpenses=carry.filter(i=>i.type==='expense');get('pendingMonthTotal').textContent=money(sum(pendingMonth));get('pendingMonthCount').textContent=pendingMonth.length+' conta(s)';get('carrySummary').style.display=carry.length?'flex':'none';get('carryReceivable').textContent='A receber: '+money(sum(carryIncome));get('carryPayable').textContent='A pagar: '+money(sum(carryExpenses));get('carryCount').textContent=carry.length+' pendência(s) anterior(es)';let filter=get('filter').value,selectedCategory=get('categoryFilter').value,rows=state.items.filter(i=>effectivePeriod(i)===currentKey&&i.status==='done'||stillOpenAt(i,currentKey)).filter(i=>filter==='all'||filter==='pending'&&i.type==='expense'&&stillOpenAt(i,currentKey)||filter==='paid'&&i.type==='expense'&&i.status==='done'&&effectivePeriod(i)===currentKey||filter==='received'&&i.type==='income'&&i.status==='done'&&effectivePeriod(i)===currentKey||filter==='future'&&i.type==='income'&&stillOpenAt(i,currentKey)).filter(i=>selectedCategory==='all'||categoryOf(i)===selectedCategory);let table=get('transactions');table.replaceChildren();for(let i of rows){let tr=document.createElement('tr');tr.append(cell('td',i.description),cell('td',i.type==='income'?'Entrada':'Despesa'),cell('td',accountOf(i)==='cash'?'Espécie':'Digital'),cell('td',categoryOf(i)));let isPaidInMonth=i.status==='done'&&effectivePeriod(i)===currentKey,settledAnotherMonth=i.status==='done'&&!isPaidInMonth,status=cell('td',''),pill=cell('span',i.status==='done'?(i.type==='income'?'Recebido':'Pago'):(i.type==='income'?'A receber':'Pendente'));pill.className='tag '+(i.status==='done'?'ok':i.type==='income'?'future':'wait');status.append(pill);if(settledAnotherMonth){let moved=cell('small','Concluído em '+effectiveDate(i).slice(8,10)+'/'+effectiveDate(i).slice(5,7)+'/'+effectiveDate(i).slice(0,4));moved.className='settlement-line';status.append(moved)}if(isInstallment(i)){let note=cell('small','Parcela de '+(state.items.find(x=>x.id===i.parentId)?.description||'lançamento original'));note.className='settlement-line';status.append(note)}else if(i.status==='pending'&&paidOf(i,currentKey)>0){let note=cell('small','Já '+(i.type==='income'?'recebido':'pago')+': '+money(paidOf(i,currentKey))+' · Restante: '+money(remainingOf(i,currentKey)));note.className='settlement-line';status.append(note)}if(i.status==='pending'&&stillOpenAt(i,currentKey)&&originalPeriod(i)<currentKey){let origin=cell('small',' · Desde '+originalPeriod(i).slice(5,7)+'/'+originalPeriod(i).slice(0,4));origin.className='overdue-label';status.append(origin)}tr.append(status,cell('td',(i.type==='income'?'+ ':'− ')+money(isInstallment(i)?i.amount:isPaidInMonth?i.amount:remainingOf(i,currentKey))));let actions=cell('td','');if(i.status==='pending'&&remainingOf(i)>0)actions.append(btn(i.type==='income'?'Receber parcial/total':'Pagar parcial/total',()=>openSettlement(i.id)));if(!isInstallment(i))actions.append(btn('Editar',()=>edit(i.id)));actions.append(btn('Excluir',()=>remove(i.id),'danger'));tr.append(actions);table.append(tr)}if(!rows.length){let tr=document.createElement('tr'),td=cell('td','Nenhum lançamento neste filtro.');td.colSpan=7;tr.append(td);table.append(tr)}}
+function btn(label,fn,cls=''){let b=cell('button',label);b.className='btn tiny '+cls;b.style.margin='2px';b.addEventListener('click',fn);return b}
+function save(){
+ let succeeded=false;
+ try{
+  if(!valid(state))throw Error('Os dados não passaram pela validação');
+  const serialized=JSON.stringify(state);
+  localStorage.setItem(KEY,serialized);
+  if(localStorage.getItem(KEY)!==serialized)throw Error('A gravação não pôde ser confirmada');
+  succeeded=true;
+  get('saveStatus').style.color='#73ddac';
+  get('saveStatus').textContent='✓ Salvo automaticamente · '+new Date().toLocaleString('pt-BR')+' · '+state.items.length+' lançamentos';
+  scheduleSnapshot(JSON.parse(serialized));
+  if(cloudReady&&cloudUser)void persistCloud(JSON.parse(serialized));
+ }catch(e){
+  get('saveStatus').style.color='#ff8b9e';
+  get('saveStatus').textContent='⚠ NÃO SALVO — Não feche a página. Exporte uma cópia.';
+  alert('Não foi possível salvar esta alteração. Não feche a página; exporte uma cópia dos dados.');
+  console.error('Falha no salvamento',e);
+ }
+ draw();
+ return succeeded;
+}
+let settlingId=null;
+function openSettlement(id){let i=state.items.find(x=>x.id===id);if(!i||i.status!=='pending'||remainingOf(i)<=0)return;settlingId=id;get('settleHeading').textContent=i.type==='income'?'Registrar recebimento':'Registrar pagamento';get('settleDescription').textContent=i.description;get('settleOriginal').textContent=money(i.amount);get('settlePaid').textContent=money(paidOf(i));get('settleRemaining').textContent=money(remainingOf(i));get('settleMode').value='amount';get('settleValue').value=(remainingOf(i)/100).toFixed(2).replace('.',',');get('settleAccount').value=accountOf(i);get('settleDate').value=new Date().toLocaleDateString('en-CA');get('settleError').textContent='';get('settleModal').classList.remove('hidden');previewSettlement()}
+function installmentAmount(){let i=state.items.find(x=>x.id===settlingId);if(!i)return NaN;let raw=get('settleValue').value;if(get('settleMode').value==='amount')return parse(raw);let pct=parse(raw);if(!Number.isSafeInteger(pct)||pct<=0||pct>10000)return NaN;return Math.round(remainingOf(i)*pct/10000)}
+function previewSettlement(){let i=state.items.find(x=>x.id===settlingId);if(!i)return;let n=installmentAmount();get('settlePreview').textContent=Number.isSafeInteger(n)&&n>0&&n<=remainingOf(i)?'Movimentar '+money(n)+' · Restará '+money(remainingOf(i)-n):'Informe um valor válido de até '+money(remainingOf(i))}
+get('settleMode').onchange=()=>{get('settleValue').value=get('settleMode').value==='percent'?'100':' '+(remainingOf(state.items.find(x=>x.id===settlingId))/100).toFixed(2).replace('.',',');get('settleValue').value=get('settleValue').value.trim();previewSettlement()};
+get('settleValue').oninput=previewSettlement;
+get('closeSettle').onclick=()=>{settlingId=null;get('settleModal').classList.add('hidden')};
+get('confirmSettle').onclick=()=>{let i=state.items.find(x=>x.id===settlingId),n=installmentAmount(),date=get('settleDate').value;if(!i||i.status!=='pending'||!Number.isSafeInteger(n)||n<=0||n>remainingOf(i)){get('settleError').textContent='O valor precisa ser maior que zero e não superar o saldo pendente.';return}if(!date||date<i.date){get('settleError').textContent='Informe uma data igual ou posterior à origem da dívida.';return}let account=get('settleAccount').value;if(i.type==='expense'&&accountBalance(account)<n&&!confirm('O saldo dessa conta ficará negativo. Confirmar mesmo assim?'))return;let installment={id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),parentId:i.id,description:i.description+' — '+(i.type==='income'?'recebimento':'pagamento')+' parcial',type:i.type,amount:n,account,category:categoryOf(i),status:'done',date,completedDate:date,baseline:false};state.items.push(installment);if(save()){get('settleModal').classList.add('hidden');settlingId=null}else{state.items=state.items.filter(x=>x.id!==installment.id)}};
+function mark(id){openSettlement(id)}
+
+function updateStatusOptions(){
+ const status=get('status'),previous=status.value,expense=get('type').value==='expense';
+ status.replaceChildren(new Option(expense?'A pagar':'A receber','pending'),new Option(expense?'Pago':'Recebido','done'));
+ status.value=previous==='done'?'done':'pending';get('completedDateField').style.display=status.value==='done'?'block':'none';
+}
+get('type').onchange=updateStatusOptions;get('status').onchange=()=>{updateStatusOptions();if(get('status').value==='done'&&!get('completedDate').value)get('completedDate').value=new Date().toLocaleDateString('en-CA')};
+function resetForm(){editing=null;get('desc').value='';get('type').value='expense';updateStatusOptions();get('account').value='digital';get('category').value='Sem categoria';get('amount').value='';get('status').value='pending';get('completedDate').value='';get('date').value=(selectedYear===today.getFullYear()&&selectedMonth===today.getMonth()?new Date().toLocaleDateString('en-CA'):String(selectedYear)+'-'+String(selectedMonth+1).padStart(2,'0')+'-01');get('formTitle').textContent='Novo lançamento';get('saveEntry').textContent='Adicionar lançamento';get('cancel').classList.add('hidden')}
+function edit(id){let i=state.items.find(x=>x.id===id);if(!i)return;editing=id;get('desc').value=i.description;get('type').value=i.type;updateStatusOptions();get('account').value=accountOf(i);get('category').value=categoryOf(i);get('amount').value=(i.amount/100).toFixed(2).replace('.',',');get('status').value=i.status;updateStatusOptions();get('date').value=i.originDate||i.date;get('completedDate').value=i.status==='done'?effectiveDate(i):'';get('formTitle').textContent='Editar lançamento';get('saveEntry').textContent='Salvar alterações';get('cancel').classList.remove('hidden');get('formCard').scrollIntoView({behavior:'smooth'})}
+function remove(id){let i=state.items.find(x=>x.id===id);if(!i)return;if(!isInstallment(i)&&installmentsOf(i).length){alert('Esta dívida possui parcelas registradas. Exclua primeiro as parcelas, para preservar o histórico.');return}if(!confirm('Excluir '+i.description+'? Essa ação pode alterar os totais.'))return;state.items=state.items.filter(x=>x.id!==id);if(editing===id)resetForm();save()}
+get('saveEntry').onclick=()=>{let description=get('desc').value.trim(),amount=parse(get('amount').value),type=get('type').value,account=get('account').value,category=get('category').value,status=get('status').value,date=get('date').value,completedDate=status==='done'?(get('completedDate').value||date):null;if(!description||!Number.isSafeInteger(amount)||amount<=0||!date||status==='done'&&(!completedDate||completedDate<date)){alert('Confira descrição, valor, data prevista e data efetiva.');return}if(editing){let i=state.items.find(x=>x.id===editing);if(!i)return;if(i.baseline&&(i.type!==type||i.status!==status)){alert('Este pagamento já está incluído no saldo inicial; não altere o tipo nem o status.');return}if(installmentsOf(i).length&&(type!==i.type||status!=='pending'||amount<paidOf(i)||date!==i.date)){alert('Há parcelas registradas. Preserve o tipo, a data original e o valor já movimentado.');return}Object.assign(i,{description,amount,type,account,category,status,date,completedDate})}else state.items.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),description,amount,type,account,category,status,date,completedDate,baseline:false});if(date.slice(0,7)!==String(selectedYear)+'-'+String(selectedMonth+1).padStart(2,'0')){selectedYear=Number(date.slice(0,4));selectedMonth=Number(date.slice(5,7))-1;monthSelect.value=String(selectedMonth)}resetForm();save()};
+get('saveConfig').onclick=()=>{let initial=parse(get('initial').value),initialCash=parse(get('initialCash').value);if(!Number.isSafeInteger(initial)||initial<0||!Number.isSafeInteger(initialCash)||initialCash<0){alert('Valores inválidos.');return}state.initial=initial;state.initialCash=initialCash;save()};
+const transferAccountLabel=account=>account==='reserve'?'Reserva de emergência':account==='cash'?'Espécie':'Digital';
+function updateTransferDestination(){
+ const origin=get('transferFrom').value,target=get('transferTo');
+ const previous=target.value;
+ target.replaceChildren();
+ for(const a of ['digital','cash','reserve']){
+  if(a!==origin)target.add(new Option(transferAccountLabel(a),a));
+ }
+ if(previous!==origin&&['digital','cash','reserve'].includes(previous))target.value=previous;
+}
+get('transferFrom').onchange=updateTransferDestination;
+get('transferTo').onchange=()=>{if(get('transferFrom').value===get('transferTo').value)updateTransferDestination()};
+updateTransferDestination();
+function drawTransferHistory(){
+ const holder=get('transferHistory');holder.replaceChildren();
+ const transfers=(state.transfers||[]).slice().reverse();
+ if(!transfers.length){holder.append(cell('p','Nenhuma transferência registrada.'));return}
+ for(const t of transfers){
+  const row=document.createElement('div');row.className='transfer-row';
+  const label=document.createElement('div');
+  label.append(cell('strong',transferAccountLabel(t.from)+' → '+transferAccountLabel(t.to)),cell('p',t.date||'Sem data'));
+  label.lastChild.className='hint';
+  const amount=cell('strong',money(t.amount));row.append(label,amount);holder.append(row);
+ }
+}
+get('makeTransfer').onclick=()=>{
+ const amount=parse(get('transferAmount').value),from=get('transferFrom').value,to=get('transferTo').value;
+ if(!Number.isSafeInteger(amount)||amount<=0||!['digital','cash','reserve'].includes(from)||!['digital','cash','reserve'].includes(to)||from===to){
+  get('transferFeedback').textContent='Informe um valor válido e duas contas diferentes.';return
+ }
+ if(accountBalance(from)<amount){
+  get('transferFeedback').textContent='Saldo insuficiente em '+transferAccountLabel(from)+'.';return
+ }
+ if(!Array.isArray(state.transfers))state.transfers=[];
+ const entry={amount,from,to,date:new Date().toLocaleDateString('en-CA'),id:crypto.randomUUID?crypto.randomUUID():String(Date.now())};
+ state.transfers.push(entry);
+ if(save()){
+  get('transferAmount').value='';
+  get('transferFeedback').textContent='✓ Transferidos '+money(amount)+' de '+transferAccountLabel(from)+' para '+transferAccountLabel(to)+'.';
+  drawTransferHistory();
+ }else{
+  state.transfers=state.transfers.filter(t=>t.id!==entry.id);
+  get('transferFeedback').textContent='⚠ A transferência não foi salva. Verifique o armazenamento.';
+  draw();
+ }
+};
+get('filter').onchange=draw;get('categoryFilter').onchange=draw;get('cancel').onclick=resetForm;get('new').onclick=()=>{resetForm();get('formCard').scrollIntoView({behavior:'smooth'});get('desc').focus()};
+get('export').onclick=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='financeiro-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+get('import').onclick=()=>get('importFile').click();get('importFile').onchange=async ev=>{let file=ev.target.files[0];if(!file)return;try{let d=JSON.parse(await file.text());if(!valid(d))throw Error('Formato não reconhecido');if(confirm('Substituir todos os dados deste navegador pelo backup?')){state=d;resetForm();save()}}catch(e){alert('Erro no backup: '+e.message)}finally{ev.target.value=''}};
+get('reset').onclick=()=>{if(confirm('ATENÇÃO: substituir os dados atuais pelos valores de exemplo? Antes, exporte uma cópia.')){state=seed();resetForm();save()}};
+
+const palette=['#9972ed','#66c7dc','#7cdab0','#eeaf73','#e887ac','#a6b1ee','#f5d27c','#a1a4b3','#b5dd8b','#db8be8'];
+const catSelect=get('category');
+function syncCategorySelect(){let previous=catSelect.value;catSelect.replaceChildren();for(let name of state.categories)catSelect.add(new Option(name,name));catSelect.value=state.categories.includes(previous)?previous:'Sem categoria'}
+function syncCategoryFilter(){const selector=get('categoryFilter'),previous=selector.value;selector.replaceChildren(new Option('Todas as categorias','all'));for(const name of state.categories)selector.add(new Option(name,name));selector.value=state.categories.includes(previous)?previous:'all'}
+function drawCategories(){syncCategorySelect();let target=get('categoryList');target.replaceChildren();for(let name of state.categories){let row=document.createElement('div');row.className='category-line';let label=cell('strong',name),actions=document.createElement('div');if(name!=='Sem categoria'){actions.append(btn('Renomear',()=>{let next=prompt('Novo nome para '+name+':',name);if(next===null)return;next=next.trim();if(!next||next.length>50||state.categories.includes(next)){alert('Escolha um nome diferente, com até 50 caracteres.');return}state.categories=state.categories.map(c=>c===name?next:c);for(let item of state.items)if(item.category===name)item.category=next;save()}));actions.append(btn('Excluir',()=>{if(!confirm('Excluir categoria '+name+'? Os lançamentos irão para Sem categoria.'))return;state.categories=state.categories.filter(c=>c!==name);for(let item of state.items)if(item.category===name)item.category='Sem categoria';save()},'danger'))}row.append(label,actions);target.append(row)}}
+function drawAnalytics(){let mode=get('analyticsMode').value,status=get('analyticsStatus').value,period=String(selectedYear)+'-'+String(selectedMonth+1).padStart(2,'0'),end=mode==='year'?String(selectedYear)+'-12':period,list=state.items.filter(i=>i.type==='expense'&&!i.baseline&&(i.status==='done'?(mode==='year'?effectivePeriod(i).startsWith(String(selectedYear)+'-'):effectivePeriod(i)===period):originalPeriod(i)<=end&&remainingOf(i,end)>0)&&(status==='all'||i.status===status)).map(i=>({...i,amount:i.status==='pending'?remainingOf(i,end):i.amount}));let groups=new Map();for(let i of list)groups.set(categoryOf(i),(groups.get(categoryOf(i))||0)+i.amount);let sorted=[...groups].sort((a,b)=>b[1]-a[1]),total=sorted.reduce((a,b)=>a+b[1],0),bars=get('categoryBars'),legend=get('categoryLegend'),donut=get('categoryDonut');bars.replaceChildren();legend.replaceChildren();if(!total){bars.append(cell('p','Nenhuma despesa nesse período e filtro.'));donut.style.background='#292e3e';donut.setAttribute('aria-label','Nenhuma despesa registrada');return}let max=sorted[0][1],angle=0,segments=[];sorted.forEach(([name,value],index)=>{let color=palette[index%palette.length],pct=100*value/total;let entry=document.createElement('div');entry.className='bar-entry';let line=document.createElement('div');line.className='bar-line';line.append(cell('span',name),cell('strong',money(value)+' ('+pct.toFixed(1).replace('.',',')+'%)'));let track=document.createElement('div');track.className='bar-track';let fill=document.createElement('div');fill.className='bar-fill';fill.style.width=(100*value/max)+'%';fill.style.background=color;track.append(fill);entry.append(line,track);bars.append(entry);let li=document.createElement('div');li.className='legend-line';let left=document.createElement('span'),dot=document.createElement('span');dot.className='legend-dot';dot.style.background=color;left.append(dot,document.createTextNode(' '+name));left.style.display='flex';left.style.alignItems='center';left.style.gap='6px';li.append(left,cell('strong',pct.toFixed(1).replace('.',',')+'%'));legend.append(li);let end=index===sorted.length-1?100:angle+pct;segments.push(color+' '+angle+'% '+end+'%');angle=end});donut.style.background='conic-gradient('+segments.join(',')+')';donut.setAttribute('aria-label','Total de despesas: '+money(total))}
+get('analyticsMode').onchange=drawAnalytics;get('analyticsStatus').onchange=drawAnalytics;
+get('addCategory').onclick=()=>{let input=get('newCategory'),name=input.value.trim();if(!name||name.length>50||state.categories.some(c=>c.toLowerCase()===name.toLowerCase())){alert('Informe uma categoria nova com até 50 caracteres.');return}state.categories.push(name);input.value='';save();catSelect.value=name};
+get('newCategory').onkeydown=e=>{if(e.key==='Enter')get('addCategory').click()};
+const BACKUP_DB='financeiro-shiro-backups',BACKUP_STORE='snapshots';
+let backupDb=null,backupReady=false,snapshotQueue=Promise.resolve(),lastSnapshotTime=0;
+function openBackupDb(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(Error('IndexedDB indisponível'));return}let req=indexedDB.open(BACKUP_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(BACKUP_STORE))req.result.createObjectStore(BACKUP_STORE,{keyPath:'time'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function backupTransaction(mode,action){return new Promise((resolve,reject)=>{let tx=backupDb.transaction(BACKUP_STORE,mode),store=tx.objectStore(BACKUP_STORE),result;action(store,r=>result=r);tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error)})}
+async function listSnapshots(){return backupTransaction('readonly',(store,done)=>{let req=store.getAll();req.onsuccess=()=>done(req.result)})}
+async function snapshot(data=state){
+ if(!backupReady)return;
+ const nextTime=Math.max(Date.now(),lastSnapshotTime+1);
+ lastSnapshotTime=nextTime;
+ const record={time:nextTime,data:JSON.parse(JSON.stringify(data))};
+ await backupTransaction('readwrite',store=>store.put(record));
+ let all=await listSnapshots();
+ if(all.length>30)await backupTransaction('readwrite',store=>{for(let item of all.slice(0,all.length-30))store.delete(item.time)});
+ get('backupStatus').textContent='✓ Cópia automática local · '+new Date(record.time).toLocaleString('pt-BR')+' · Até 30 versões';
+}
+function scheduleSnapshot(data){
+ const captured=JSON.parse(JSON.stringify(data));
+ snapshotQueue=snapshotQueue.then(async()=>{if(!backupReady)return;await snapshot(captured)}).catch(e=>{get('backupStatus').textContent='⚠ Falha na cópia automática local: '+e.message});
+}
+async function initializeBackups(){try{
+ backupDb=await openBackupDb();backupReady=true;
+ const copies=await listSnapshots();
+ const validCopies=copies.filter(x=>valid(x.data));
+ get('backupStatus').textContent='Cópias locais disponíveis: '+validCopies.length+' · Use “Restaurar cópia automática” para escolher uma versão anterior.';
+ // Never overwrite recovery history simply by opening the page.
+ if(!validCopies.length&&!startupRecoveredSeed)await snapshot();
+}catch(e){get('backupStatus').textContent='⚠ Backups locais indisponíveis: '+e.message+'. Exporte uma cópia externa.'}}
+get('restoreBackup').onclick=async()=>{if(!backupReady){alert('Não há backups locais disponíveis neste navegador.');return}try{let all=(await listSnapshots()).filter(x=>valid(x.data));if(!all.length){alert('Nenhuma cópia válida encontrada.');return}let choices=all.slice().reverse(),message=choices.map((x,i)=>(i+1)+' — '+new Date(x.time).toLocaleString('pt-BR')+' · '+x.data.items.length+' lançamentos').join('\n'),value=prompt('Escolha uma cópia pelo número (há '+choices.length+' versões; as mais antigas ficam no final):\n'+message,'1');if(value===null)return;let index=Number(value)-1;if(!Number.isInteger(index)||index<0||index>=choices.length){alert('Número inválido');return}if(!confirm('Substituir seus lançamentos atuais por essa cópia? Uma cópia do estado atual também será feita.'))return;await snapshot();state=JSON.parse(JSON.stringify(choices[index].data));if(!Array.isArray(state.categories))state.categories=starterCategories.slice();for(let i of state.items)if(!i.category)i.category=categoryOf(i);resetForm();save()}catch(e){alert('Erro ao restaurar: '+e.message)}};
+get('export2').onclick=()=>get('export').click();
+syncCategorySelect();
+resetForm();
+async function loadCloud(user){
+ cloudUser=user;
+ const {data,error}=await cloudClient.from('financeiro_estado').select('dados,atualizado_em').eq('user_id',user.id).maybeSingle();
+ if(error)throw error;
+ if(data){
+  if(!valid(data.dados))throw Error('Os dados remotos não passaram na validação. Não foram substituídos.');
+  cloudReady=false;state=data.dados;
+  if(!Array.isArray(state.categories))state.categories=starterCategories.slice();
+  for(const item of state.items)if(!item.category)item.category=categoryOf(item);
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){console.warn('Falha no cache local',e)}
+  cloudReady=true;resetForm();draw();hideAuth();
+  get('saveStatus').style.color='#73ddac';get('saveStatus').textContent='✓ Dados carregados da nuvem · '+new Date(data.atualizado_em).toLocaleString('pt-BR');
+ }else{
+  cloudReady=false;get('loginPanel').classList.add('hidden');get('importPanel').classList.remove('hidden');
+  get('importLocalCloud').disabled=startupRecoveredSeed;
+  get('importMessage').textContent=startupRecoveredSeed?'Não existe histórico local confiável neste navegador. Para importar, abra o site no navegador que contém seus dados.':'Este navegador contém '+state.items.length+' lançamentos. Importe apenas se forem os mais atualizados.';
+ }
+}
+async function bootCloud(){
+ if(!cloudClient){get('authError').textContent='Não foi possível carregar a conexão segura. Atualize a página.';return}
+ try{const {data,error}=await cloudClient.auth.getUser();if(!error&&data.user)await loadCloud(data.user)}catch(e){get('authError').textContent='Erro ao carregar a conta: '+e.message}
+}
+get('loginButton').onclick=async()=>{
+ const email=get('loginEmail').value.trim(),password=get('loginPassword').value;
+ if(!email||!password){get('authError').textContent='Informe seu e-mail e senha.';return}
+ get('loginButton').disabled=true;get('authError').textContent='';
+ try{if(!cloudClient)throw Error('Conexão indisponível');const {data,error}=await cloudClient.auth.signInWithPassword({email,password});if(error)throw error;await loadCloud(data.user)}
+ catch(e){get('authError').textContent='Erro ao entrar: '+e.message}
+ finally{get('loginButton').disabled=false;get('loginPassword').value=''}
+};
+get('loginPassword').onkeydown=e=>{if(e.key==='Enter')get('loginButton').click()};
+get('importLocalCloud').onclick=async()=>{
+ if(startupRecoveredSeed||!valid(state))return;
+ if(!confirm('Importar os '+state.items.length+' lançamentos DESTE navegador? Confirme somente se estes forem seus dados mais atualizados.'))return;
+ get('importLocalCloud').disabled=true;
+ try{const payload=JSON.parse(JSON.stringify(state));const {error}=await cloudClient.from('financeiro_estado').insert({user_id:cloudUser.id,dados:payload});if(error)throw error;cloudReady=true;draw();hideAuth();get('saveStatus').textContent='✓ Dados importados para a nuvem'}
+ catch(e){get('importError').textContent='Falha ao importar: '+e.message}
+ finally{get('importLocalCloud').disabled=false}
+};
+get('startCloudEmpty').onclick=async()=>{
+ if(!confirm('Criar banco vazio na nuvem? Nenhum dado local será apagado, mas a importação antiga não será automática.'))return;
+ get('startCloudEmpty').disabled=true;
+ try{const fresh={version:1,initial:0,initialCash:0,reserve:0,transfers:[],items:[],categories:starterCategories.slice()};const {error}=await cloudClient.from('financeiro_estado').insert({user_id:cloudUser.id,dados:fresh});if(error)throw error;state=fresh;cloudReady=true;resetForm();draw();hideAuth();get('saveStatus').textContent='✓ Banco vazio criado na nuvem'}
+ catch(e){get('importError').textContent='Não foi possível criar: '+e.message}
+ finally{get('startCloudEmpty').disabled=false}
+};
+async function logout(){await cloudQueue;await cloudClient.auth.signOut();cloudReady=false;cloudUser=null;showAuth();get('loginPanel').classList.remove('hidden');get('importPanel').classList.add('hidden')}
+get('logoutButton').onclick=logout;get('changeAccount').onclick=logout;
+hideAuth();get('logoutButton').hidden=true;
+// Always render persisted data on page load; do not call save() on startup.
+try{draw()}catch(error){console.error('Falha ao apresentar dados salvos',error);get('saveStatus').textContent='⚠ Falha ao exibir o painel. Os dados armazenados não foram sobrescritos.'}
+get('saveStatus').textContent='Demonstração local';})();</script></body></html>
